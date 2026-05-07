@@ -9,9 +9,9 @@
     "preview": "astro preview",
     "deploy": "npm run build && npx wrangler pages deploy dist --project-name whichit --branch main"
   },
-  "description": "30명 미만 회사를 위한 우리 회사 IT 관리실 서비스 카탈로그",
+  "description": "30명 미만 회사를 위한 우리 회사 IT 관리사 서비스 카탈로그",
   "keywords": [
-    "우리 회사 IT 관리실",
+    "우리 회사 IT 관리사",
     "30명 미만 IT 관리",
     "IT 자산 진단",
     "회사 계정 정리",
