@@ -90,7 +90,47 @@ details summary::-webkit-details-marker {
   font-weight: 700;
 }
 
+.ai-nav-link {
+  animation: ai-nav-rainbow 7s linear infinite;
+  color: #2563eb;
+}
+
+.ai-nav-link:hover {
+  color: #7c3aed;
+}
+
 .focus-ring:focus-visible {
   outline: 3px solid #4aa9df;
   outline-offset: 3px;
+}
+
+@keyframes ai-nav-rainbow {
+  0% {
+    color: #2563eb;
+  }
+  16% {
+    color: #06b6d4;
+  }
+  32% {
+    color: #10b981;
+  }
+  48% {
+    color: #f59e0b;
+  }
+  64% {
+    color: #ec4899;
+  }
+  80% {
+    color: #8b5cf6;
+  }
+  100% {
+    color: #2563eb;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-nav-link {
+    animation: none;
+    color: #7c3aed;
+  }
 }

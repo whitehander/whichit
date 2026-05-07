@@ -15,6 +15,7 @@ import { navItems } from "../data/catalog";
       {
         navItems.map((item) => {
           const isContact = item.href === "/contact/";
+          const isAi = item.href === "/ai/";
 
           return (
             <a
@@ -22,6 +23,8 @@ import { navItems } from "../data/catalog";
               class={`focus-ring whitespace-nowrap rounded-md px-2.5 py-2 text-xs font-bold transition sm:px-3 sm:text-sm ${
                 isContact
                   ? "bg-teal-700 text-white shadow-sm hover:bg-teal-800"
+                  : isAi
+                    ? "ai-nav-link"
                   : "text-slate-600 hover:text-slate-950"
               }`}
             >

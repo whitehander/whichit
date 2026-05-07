@@ -36,8 +36,8 @@ export const seo = {
 export const navItems = [
   { label: "홈", href: "/" },
   { label: "IT 케어", href: "/care/" },
-  { label: "비용", href: "/care-pricing/" },
   { label: "부가서비스", href: "/options/" },
+  { label: "비용", href: "/care-pricing/" },
   { label: "AI 컨설팅", href: "/ai/" },
   { label: "문의", href: "/contact/" },
 ];
@@ -175,6 +175,26 @@ export const aiPrinciples = [
   "문서 업로드 위치, 접근 권한, 삭제 기준을 정해 불필요한 자료 노출을 줄입니다.",
   "AI 답변은 최종 결론이 아니라 담당자가 검토하는 초안과 검색 보조 결과로 사용합니다.",
 ];
+
+export const aiEngagement = {
+  title: "AI 컨설팅은 별도의 1회성 작업으로 진행합니다.",
+  summary:
+    "AI 컨설팅은 IT 케어나 부가서비스에 포함된 기본 항목이 아니라, 회사 업무에 맞춰 범위를 따로 정하는 1회성 작업 서비스입니다.",
+  items: [
+    {
+      title: "별도 작업 범위",
+      text: "AI 계정 세팅, 회사 자료 검색 환경, 문서 초안 템플릿, 반복업무 보조 범위를 현재 업무 방식에 맞춰 따로 정합니다.",
+    },
+    {
+      title: "IT 케어 구독 시 사후 관리 지원",
+      text: "IT 케어를 함께 이용하는 경우 문서 추가, 사용 기준 변경, 계정과 권한 점검, 개선 요청을 이후 관리 흐름 안에서 이어서 지원합니다.",
+    },
+    {
+      title: "금액",
+      text: "별도 협의",
+    },
+  ],
+};
 
 export const heroBadges = [
   "IT 케어",
