@@ -3,20 +3,20 @@ import { navItems } from "../data/catalog";
 ---
 
 <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/92 backdrop-blur">
-  <div class="section-shell flex items-center justify-between gap-4 py-4">
-    <a href="/" class="focus-ring flex items-center gap-3 rounded-sm" aria-label="whichIT 홈">
+  <div class="section-shell flex items-center justify-between gap-2 py-4 sm:gap-4">
+    <a href="/" class="focus-ring flex shrink-0 items-center gap-3 rounded-sm" aria-label="whichIT 홈">
       <span class="flex h-9 w-9 items-center justify-center rounded-md bg-slate-900 text-sm font-black text-white">IT</span>
-      <span class="leading-tight">
+      <span class="hidden leading-tight sm:block">
         <span class="block text-sm font-black text-slate-950">whichIT</span>
-        <span class="hidden text-xs font-semibold text-slate-500 sm:block">우리 회사 IT 관리사</span>
+        <span class="hidden text-xs font-semibold text-slate-500 md:block">우리 회사 IT 관리사</span>
       </span>
     </a>
-    <nav aria-label="주요 섹션" class="flex max-w-[68vw] gap-1 overflow-x-auto">
+    <nav aria-label="주요 섹션" class="flex min-w-0 justify-end gap-0.5 overflow-x-auto sm:gap-1">
       {
         navItems.map((item) => (
           <a
             href={item.href}
-            class="focus-ring whitespace-nowrap rounded-md px-3 py-2 text-sm font-bold text-slate-600 transition hover:bg-slate-100 hover:text-slate-950"
+            class="focus-ring whitespace-nowrap rounded-md px-2 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-100 hover:text-slate-950 sm:px-3 sm:text-sm"
           >
             {item.label}
           </a>

@@ -13,6 +13,12 @@ const summaryCards = [
     link: "IT 케어 보기",
   },
   {
+    title: "AI 활용",
+    text: "제품자료, 인증서, 메뉴얼, 반복 문서 작업을 AI로 더 빨리 찾고 정리할 수 있는 업무 환경을 안내합니다.",
+    href: "/ai/",
+    link: "AI 활용 보기",
+  },
+  {
     title: "문의",
     text: "whichIT가 어떤 방식으로 회사 IT를 정리하는지 확인하고, 현재 상태 점검을 문의할 수 있습니다.",
     href: "/contact/",
@@ -26,11 +32,11 @@ const summaryCards = [
     <div class="max-w-3xl">
       <h2 class="text-3xl font-black leading-tight md:text-4xl">필요한 내용만 골라 확인하세요.</h2>
       <p class="mt-5 text-base font-semibold leading-8 text-slate-300">
-        홈에서는 전체 흐름만 간단히 보고, 자세한 문제 사례와 케어 방식, 문의 정보는 각 페이지에서 확인할 수 있습니다.
+        홈에서는 전체 흐름만 간단히 보고, 자세한 문제 사례와 케어 방식, AI 활용 방법, 문의 정보는 각 페이지에서 확인할 수 있습니다.
       </p>
     </div>
 
-    <div class="mt-10 grid gap-5 lg:grid-cols-3">
+    <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
       {
         summaryCards.map((card) => (
           <article class="rounded-lg border border-white/12 bg-white/[0.06] p-6">
