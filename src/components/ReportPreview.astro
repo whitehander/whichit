@@ -113,9 +113,15 @@ const itemTitleClass = "text-slate-950";
             네이버/구글 검색어, 포털, 시간대를 함께 확인합니다.
           </p>
         </div>
-        <div class="grid grid-cols-2 gap-2 text-sm font-black text-slate-950 sm:min-w-48">
-          <span class="whitespace-nowrap rounded-md bg-white px-3 py-2 text-center">총 {careReport.searchTraffic.total}</span>
-          <span class="whitespace-nowrap rounded-md bg-white px-3 py-2 text-center">{careReport.searchTraffic.peakTime}</span>
+        <div class="grid gap-2 text-sm font-black text-slate-950 sm:min-w-56 sm:grid-cols-2">
+          <span class="rounded-md bg-white px-3 py-2 text-center">
+            <span class="block text-xs font-bold text-slate-500">총 유입</span>
+            <span class="block whitespace-nowrap">총 {careReport.searchTraffic.total}</span>
+          </span>
+          <span class="rounded-md bg-white px-3 py-2 text-center">
+            <span class="block text-xs font-bold text-slate-500">많은 시간대</span>
+            <span class="block whitespace-nowrap">{careReport.searchTraffic.peakTime}</span>
+          </span>
         </div>
       </div>
     </div>
