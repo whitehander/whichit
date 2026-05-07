@@ -1,71 +1,35 @@
 ---
 import { problemExamples } from "../data/catalog";
 
-interface Props {
-  limit?: number;
-  showMoreLink?: boolean;
-  compact?: boolean;
-}
-
-const { limit, showMoreLink = false, compact = false } = Astro.props;
-const examples = typeof limit === "number" ? problemExamples.slice(0, limit) : problemExamples;
+const examples = problemExamples;
 ---
 
-<section class={compact ? "bg-white py-20" : "bg-slate-50 py-20"} id="problem-examples">
+<section class="bg-slate-50 py-16" id="problem-examples">
   <div class="section-shell">
-    <div class="grid gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:items-end">
-      <div>
-        <h2 class="text-3xl font-black leading-tight text-slate-950 md:text-4xl">고객이 실제로 마주치는 화면은 이런 모습입니다.</h2>
-      </div>
-      <p class="section-lead">
-        아래 화면은 특정 업체의 실제 캡처가 아니라 개인정보 없이 재현한 예시입니다. 문제는 기술 용어보다 고객이 보는 불안한 화면과 놓치는 문의로 나타납니다.
-      </p>
-    </div>
-
-    <div class="mt-10 grid gap-5 lg:grid-cols-3">
+    <div class="grid gap-5 lg:grid-cols-3">
       {
         examples.map((example) => (
-          <article class="catalog-card overflow-hidden">
+          <article class="catalog-card flex h-full flex-col overflow-hidden">
             <img
               src={example.image}
-              alt={`${example.title} 재현 이미지`}
+              alt={example.title}
               class="aspect-[16/10] w-full bg-slate-100 object-cover"
               loading="eager"
             />
-            <div class="p-6">
-              <p class="text-xs font-black text-teal-700">{example.category}</p>
-              <h3 class="mt-2 text-xl font-black leading-7 text-slate-950">{example.title}</h3>
-              <dl class="mt-5 grid gap-4">
-                <div>
-                  <dt class="text-xs font-black text-slate-500">증상</dt>
-                  <dd class="mt-1 text-sm font-semibold leading-6 text-slate-700">{example.symptom}</dd>
-                </div>
-                <div>
-                  <dt class="text-xs font-black text-slate-500">고객에게 보이는 문제</dt>
-                  <dd class="mt-1 text-sm font-semibold leading-6 text-slate-700">{example.customerImpact}</dd>
-                </div>
-                <div class="rounded-md border border-teal-200 bg-teal-50 p-3">
-                  <dt class="text-xs font-black text-teal-800">관리 방식</dt>
-                  <dd class="mt-1 text-sm font-bold leading-6 text-teal-900">{example.careAction}</dd>
-                </div>
-              </dl>
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="text-xl font-black leading-7 text-slate-950">{example.title}</h3>
+              <div class="mt-5 grid gap-4 pb-5">
+                <p class="text-sm font-semibold leading-6 text-slate-700">{example.symptom}</p>
+                <p class="text-sm font-semibold leading-6 text-slate-700">{example.customerImpact}</p>
+              </div>
+              <p class="mt-auto rounded-md border border-teal-200 bg-teal-50 p-3 text-sm font-bold leading-6 text-teal-900">
+                {example.careAction}
+              </p>
             </div>
           </article>
         ))
       }
     </div>
 
-    {
-      showMoreLink ? (
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href="/problems/" class="focus-ring inline-flex items-center justify-center rounded-md bg-slate-950 px-5 py-3 text-sm font-black text-white transition hover:bg-slate-800">
-            문제 예시 전체 보기
-          </a>
-          <a href="/care/" class="focus-ring inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-black text-slate-900 transition hover:border-teal-500 hover:text-teal-700">
-            관리 리포트 보기
-          </a>
-        </div>
-      ) : null
-    }
   </div>
 </section>

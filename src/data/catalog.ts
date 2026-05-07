@@ -29,10 +29,30 @@ export const seo = {
 };
 
 export const navItems = [
-  { label: "문제 예시", href: "/problems/" },
+  { label: "홈", href: "/" },
+  { label: "문제점", href: "/problems/" },
   { label: "IT 케어", href: "/care/" },
-  { label: "문의", href: "/#contact" },
+  { label: "문의", href: "/contact/" },
 ];
+
+export const companyProfile = {
+  name: "whichIT",
+  summary:
+    "whichIT는 회사 홈페이지, 지도 등록, 로그인 계정, 정기 결제, 반복업무를 주기적으로 점검하고 관리 가능한 상태로 정리하는 IT 관리사입니다.",
+  principles: [
+    "한 번 만들고 끝나는 제작보다 계속 관리되는 상태를 우선합니다.",
+    "회사 자산은 개인 계정이 아니라 회사가 넘겨받을 수 있는 구조로 정리합니다.",
+    "홍보 대행보다 홈페이지, 검색, 지도, 계정, 비용의 운영 상태를 먼저 봅니다.",
+    "반복되는 문서와 엑셀 작업은 필요한 범위에서 작게 자동화합니다.",
+  ],
+  inquiryItems: [
+    "현재 홈페이지 주소",
+    "사용 중인 회사 이메일과 업무 프로그램",
+    "네이버/구글 지도 등록 상태",
+    "정기 결제 중인 도구와 서버 비용",
+    "반복해서 처리하는 문서나 엑셀 작업",
+  ],
+};
 
 export const heroBadges = [
   "IT 케어",
@@ -106,7 +126,6 @@ export const maintenanceRisks = [
 export const problemExamples = [
   {
     title: "보안 인증서가 만료된 홈페이지",
-    category: "홈페이지 접속",
     image: "/problem-images/ssl-expired.jpg",
     symptom: "방문자가 접속할 때 보안 경고 화면을 먼저 봅니다.",
     customerImpact: "처음 방문한 고객에게 불안감을 주고, 문의 전에 이탈할 수 있습니다.",
@@ -114,7 +133,6 @@ export const problemExamples = [
   },
   {
     title: "지도 검색에서 회사가 보이지 않는 상태",
-    category: "지도/검색 등록",
     image: "/problem-images/map-not-found.jpg",
     symptom: "회사명이나 업종으로 검색해도 지도 결과에 제대로 표시되지 않습니다.",
     customerImpact: "방문 고객이 주소와 전화번호를 찾지 못해 경쟁 업체로 이동할 수 있습니다.",
@@ -122,7 +140,6 @@ export const problemExamples = [
   },
   {
     title: "검색 결과에 예전 주소와 전화번호가 노출",
-    category: "회사 정보",
     image: "/problem-images/search-stale-info.jpg",
     symptom: "검색 결과에는 예전 공지, 이전 주소, 오래된 전화번호가 남아 있습니다.",
     customerImpact: "고객 문의가 끊기거나 잘못된 위치로 방문하는 일이 생길 수 있습니다.",
@@ -130,7 +147,6 @@ export const problemExamples = [
   },
   {
     title: "홈페이지 주소 만료로 접속 불가",
-    category: "홈페이지 주소",
     image: "/problem-images/domain-offline.jpg",
     symptom: "주소 만료나 연결 문제로 홈페이지가 열리지 않습니다.",
     customerImpact: "제품을 확인하려던 고객과 거래처가 회사가 운영되지 않는다고 오해할 수 있습니다.",
@@ -138,7 +154,6 @@ export const problemExamples = [
   },
   {
     title: "문의폼 스팸과 오류가 쌓이는 상태",
-    category: "문의 관리",
     image: "/problem-images/inquiry-spam.jpg",
     symptom: "문의 메일함에 스팸과 실제 문의가 섞이고, 일부 문의는 담당자에게 전달되지 않습니다.",
     customerImpact: "실제 구매 문의를 놓치거나 답변이 늦어질 수 있습니다.",
@@ -146,7 +161,6 @@ export const problemExamples = [
   },
   {
     title: "퇴사자 계정이 아직 남아 있는 상태",
-    category: "로그인 계정",
     image: "/problem-images/accounts-risk.jpg",
     symptom: "퇴사자, 예전 외주 담당자, 개인 계정이 관리자 목록에 남아 있습니다.",
     customerImpact: "나중에 수정이 필요할 때 접근 권한을 찾기 어렵고 관리 책임도 불명확해집니다.",
@@ -154,7 +168,6 @@ export const problemExamples = [
   },
   {
     title: "정기 결제 비용이 흩어진 상태",
-    category: "비용/정기 결제",
     image: "/problem-images/billing-leak.jpg",
     symptom: "도메인, 서버, 유료 도구, 업무 프로그램 비용이 여러 카드와 계정으로 빠져나갑니다.",
     customerImpact: "쓰지 않는 도구 비용을 계속 내거나 갱신일을 놓칠 수 있습니다.",
@@ -162,7 +175,6 @@ export const problemExamples = [
   },
   {
     title: "제품자료와 양식이 여러 PC에 흩어진 상태",
-    category: "자료/문서",
     image: "/problem-images/files-scattered.jpg",
     symptom: "카탈로그, 인증서, 견적서 양식, 도면이 PC와 메신저에 흩어져 있습니다.",
     customerImpact: "고객에게 오래된 자료를 보내거나 담당자마다 다른 문서를 쓰게 됩니다.",
@@ -170,7 +182,6 @@ export const problemExamples = [
   },
   {
     title: "매월 반복되는 엑셀 정리 작업",
-    category: "반복업무",
     image: "/problem-images/spreadsheet-repeat.jpg",
     symptom: "매월 같은 파일을 열어 복사, 붙여넣기, 파일명 변경, 업로드용 변환을 반복합니다.",
     customerImpact: "담당자 시간이 계속 소모되고 작은 입력 실수가 누적됩니다.",

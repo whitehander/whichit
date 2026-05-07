@@ -1,0 +1,86 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { companyProfile, contactInfo } from "../data/catalog";
+---
+
+<BaseLayout
+  title="문의 | whichIT 우리 회사 IT 관리사"
+  description="whichIT 회사 소개와 IT 케어 문의 정보입니다. 홈페이지, 지도, 계정, 정기 결제, 반복업무 정리가 필요한 경우 상담할 수 있습니다."
+>
+  <Header />
+  <main>
+    <section class="section-shell pb-16 pt-14">
+      <div class="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+        <div>
+          <h1 class="section-title">회사 IT 상태를 먼저 정리해보세요.</h1>
+          <p class="section-lead mt-6">
+            홈페이지, 회사 이메일, 네이버/구글 지도, 유료 도구, 로그인 계정, 정기 결제가 어디에 어떻게 흩어져 있는지부터 확인합니다.
+          </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href={`mailto:${contactInfo.email}`} class="focus-ring inline-flex items-center justify-center rounded-md bg-slate-950 px-5 py-3 text-sm font-black text-white transition hover:bg-slate-800">
+              이메일 문의하기
+            </a>
+            <a href={`tel:${contactInfo.phone}`} class="focus-ring inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-black text-slate-900 transition hover:border-teal-500 hover:text-teal-700">
+              전화 문의하기
+            </a>
+          </div>
+        </div>
+
+        <address class="catalog-card not-italic p-6">
+          <h2 class="text-2xl font-black text-slate-950">문의 정보</h2>
+          <dl class="mt-6 grid gap-5">
+            <div>
+              <dt class="text-sm font-black text-slate-500">전화번호</dt>
+              <dd class="mt-1 text-xl font-black text-slate-950">{contactInfo.phone}</dd>
+            </div>
+            <div>
+              <dt class="text-sm font-black text-slate-500">이메일</dt>
+              <dd class="mt-1 text-xl font-black text-slate-950">{contactInfo.email}</dd>
+            </div>
+          </dl>
+        </address>
+      </div>
+    </section>
+
+    <section class="bg-slate-50 py-16">
+      <div class="section-shell grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+        <div>
+          <h2 class="text-3xl font-black leading-tight text-slate-950 md:text-4xl">{companyProfile.name}는 어떤 일을 하나요?</h2>
+          <p class="section-lead mt-5">{companyProfile.summary}</p>
+        </div>
+        <div class="grid gap-3">
+          {
+            companyProfile.principles.map((item) => (
+              <div class="rounded-md border border-slate-200 bg-white px-5 py-4 text-sm font-bold leading-6 text-slate-700">
+                {item}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16">
+      <div class="section-shell grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+        <div>
+          <h2 class="text-3xl font-black leading-tight text-slate-950 md:text-4xl">처음 문의할 때 알려주면 좋은 내용</h2>
+          <p class="section-lead mt-5">
+            모든 내용을 미리 정리하지 않아도 됩니다. 아래 항목 중 알고 있는 내용만 보내주면 현재 상태를 파악하는 데 도움이 됩니다.
+          </p>
+        </div>
+        <ul class="grid gap-3">
+          {
+            companyProfile.inquiryItems.map((item) => (
+              <li class="rounded-md border border-slate-200 bg-white px-5 py-4 text-sm font-black leading-6 text-slate-800">
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
