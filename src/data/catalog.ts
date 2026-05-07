@@ -6,7 +6,7 @@ export const contactInfo = {
 export const seo = {
   title: "우리 회사 IT 관리사 | 회사 IT 정리와 반복업무 자동화",
   description:
-    "회사를 위한 회사 계정 정리, 정기 결제 정리, 홈페이지 주소 관리, 네이버·구글 지도 등록, 정기 IT 케어 서비스.",
+    "회사를 위한 회사 계정 정리, 정기 결제 정리, 홈페이지 주소 관리, 네이버·구글 지도 등록, IT 케어 서비스.",
   keywords: [
     "우리 회사 IT 관리사",
     "회사 IT 관리",
@@ -33,7 +33,7 @@ export const seo = {
 
 export const navItems = [
   { label: "홈", href: "/" },
-  { label: "정기 케어", href: "/care/" },
+  { label: "IT 케어", href: "/care/" },
   { label: "부가서비스", href: "/options/" },
   { label: "AI활용", href: "/ai/" },
   { label: "문의", href: "/contact/" },
@@ -155,7 +155,7 @@ export const aiPrinciples = [
 ];
 
 export const heroBadges = [
-  "정기 케어",
+  "IT 케어",
   "회사 계정 정리",
   "정기 결제 확인",
   "지도/회사명 검색 등록",
@@ -307,7 +307,7 @@ export const serviceRoles = [
 ];
 
 export const featuredPackage = {
-  name: "정기 관리 패키지",
+  name: "IT 케어 패키지",
   summary:
     "기본 관리(원격)는 항상 지속됩니다. 방문 주기는 현장 집중 점검 및 개선 컨설팅 주기입니다.",
   items: [
@@ -779,7 +779,7 @@ export const faqs = [
       "원칙적으로 회사 소유 계정으로 정리하고, 필요한 경우에만 관리에 필요한 접근을 함께 확인합니다. 고객 자산을 외부 개인 계정으로 소유하지 않습니다.",
   },
   {
-    question: "정기 IT 케어에는 어떤 일이 포함되나요?",
+    question: "IT 케어에는 어떤 일이 포함되나요?",
     answer:
       "방문 여부와 관계없이 홈페이지 상태, 홈페이지 주소, 보안 인증서, 검색 등록, 지도 정보, 로그인 계정, 정기 결제, 결제일과 만료일을 원격으로 지속 관리합니다. 매월 관리한 항목은 리포트로 전달하고, 현장 방문 때는 달라진 운영환경과 불편사항을 확인합니다.",
   },

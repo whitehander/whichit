@@ -1,12 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
+import InitialServicesSection from "../components/InitialServicesSection.astro";
 import PackageSection from "../components/PackageSection.astro";
 import Footer from "../components/Footer.astro";
 ---
 
 <BaseLayout
-  title="정기 케어 | whichIT 우리 회사 IT 관리사"
+  title="IT 케어 | whichIT 우리 회사 IT 관리사"
   description="월간, 분기, 반기 IT 케어와 기본 원격 관리, 현장 집중 점검, 월간 IT 관리 리포트 예시를 안내합니다."
 >
   <Header />
@@ -19,6 +20,7 @@ import Footer from "../components/Footer.astro";
         </p>
       </div>
     </section>
+    <InitialServicesSection />
     <PackageSection />
   </main>
   <Footer />
