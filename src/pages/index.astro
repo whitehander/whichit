@@ -4,7 +4,8 @@ import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import ProblemSection from "../components/ProblemSection.astro";
 import ServiceOverview from "../components/ServiceOverview.astro";
-import PackageSection from "../components/PackageSection.astro";
+import ProblemExamplesSection from "../components/ProblemExamplesSection.astro";
+import CareSummarySection from "../components/CareSummarySection.astro";
 import OptionServices from "../components/OptionServices.astro";
 import ProcessSection from "../components/ProcessSection.astro";
 import DeliverablesSection from "../components/DeliverablesSection.astro";
@@ -19,8 +20,9 @@ import Footer from "../components/Footer.astro";
   <main>
     <Hero />
     <ProblemSection />
+    <ProblemExamplesSection limit={3} showMoreLink={true} compact={true} />
     <ServiceOverview />
-    <PackageSection />
+    <CareSummarySection />
     <OptionServices />
     <ProcessSection />
     <DeliverablesSection />

@@ -15,6 +15,9 @@ export const seo = {
     "분기 IT 케어",
     "반기 IT 케어",
     "정기 IT 점검",
+    "월간 IT 관리 리포트",
+    "홈페이지 보안 인증서 만료",
+    "지도 검색 등록",
     "회사 계정 정리",
     "정기 결제 정리",
     "홈페이지 주소 관리",
@@ -26,12 +29,12 @@ export const seo = {
 };
 
 export const navItems = [
-  { label: "서비스", href: "#services" },
-  { label: "패키지", href: "#packages" },
-  { label: "진행", href: "#process" },
-  { label: "결과물", href: "#deliverables" },
-  { label: "FAQ", href: "#faq" },
-  { label: "문의", href: "#contact" },
+  { label: "서비스", href: "/#services" },
+  { label: "문제 예시", href: "/problems/" },
+  { label: "IT 케어", href: "/care/" },
+  { label: "진행", href: "/#process" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "문의", href: "/#contact" },
 ];
 
 export const heroBadges = [
@@ -100,6 +103,81 @@ export const maintenanceRisks = [
   {
     state: "정기 결제를 따로 정리하지 않음",
     result: "쓰지 않는 유료 도구 비용이 계속 나갈 수 있습니다.",
+  },
+];
+
+export const problemExamples = [
+  {
+    title: "보안 인증서가 만료된 홈페이지",
+    category: "홈페이지 접속",
+    visual: "ssl",
+    symptom: "방문자가 접속할 때 보안 경고 화면을 먼저 봅니다.",
+    customerImpact: "처음 방문한 고객에게 불안감을 주고, 문의 전에 이탈할 수 있습니다.",
+    careAction: "보안 인증서 만료일을 리포트에 표시하고 갱신 일정을 미리 관리합니다.",
+  },
+  {
+    title: "지도 검색에서 회사가 보이지 않는 상태",
+    category: "지도/검색 등록",
+    visual: "map",
+    symptom: "회사명이나 업종으로 검색해도 지도 결과에 제대로 표시되지 않습니다.",
+    customerImpact: "방문 고객이 주소와 전화번호를 찾지 못해 경쟁 업체로 이동할 수 있습니다.",
+    careAction: "네이버/구글 지도 등록 상태와 회사명, 주소, 전화번호 노출 상태를 확인합니다.",
+  },
+  {
+    title: "검색 결과에 예전 주소와 전화번호가 노출",
+    category: "회사 정보",
+    visual: "search",
+    symptom: "검색 결과에는 예전 공지, 이전 주소, 오래된 전화번호가 남아 있습니다.",
+    customerImpact: "고객 문의가 끊기거나 잘못된 위치로 방문하는 일이 생길 수 있습니다.",
+    careAction: "검색에 보이는 회사명, 설명, 주소, 연락처, 홈페이지 연결을 정기적으로 점검합니다.",
+  },
+  {
+    title: "홈페이지 주소 만료로 접속 불가",
+    category: "홈페이지 주소",
+    visual: "domain",
+    symptom: "주소 만료나 연결 문제로 홈페이지가 열리지 않습니다.",
+    customerImpact: "제품을 확인하려던 고객과 거래처가 회사가 운영되지 않는다고 오해할 수 있습니다.",
+    careAction: "홈페이지 주소 만료일과 연결 상태를 일정표로 관리하고 갱신 시점을 안내합니다.",
+  },
+  {
+    title: "문의폼 스팸과 오류가 쌓이는 상태",
+    category: "문의 관리",
+    visual: "inbox",
+    symptom: "문의 메일함에 스팸과 실제 문의가 섞이고, 일부 문의는 담당자에게 전달되지 않습니다.",
+    customerImpact: "실제 구매 문의를 놓치거나 답변이 늦어질 수 있습니다.",
+    careAction: "문의 연결 상태, 알림 수신자, 스팸 증가 여부를 월간 리포트에 남깁니다.",
+  },
+  {
+    title: "퇴사자 계정이 아직 남아 있는 상태",
+    category: "로그인 계정",
+    visual: "accounts",
+    symptom: "퇴사자, 예전 외주 담당자, 개인 계정이 관리자 목록에 남아 있습니다.",
+    customerImpact: "나중에 수정이 필요할 때 접근 권한을 찾기 어렵고 관리 책임도 불명확해집니다.",
+    careAction: "입사/퇴사와 담당자 변경 때 계정 상태를 확인하고 회사 소유 구조로 정리합니다.",
+  },
+  {
+    title: "정기 결제 비용이 흩어진 상태",
+    category: "비용/정기 결제",
+    visual: "billing",
+    symptom: "도메인, 서버, 유료 도구, 업무 프로그램 비용이 여러 카드와 계정으로 빠져나갑니다.",
+    customerImpact: "쓰지 않는 도구 비용을 계속 내거나 갱신일을 놓칠 수 있습니다.",
+    careAction: "이번 달 비용 변동과 다음 달 갱신 예정 항목을 리포트로 공유합니다.",
+  },
+  {
+    title: "제품자료와 양식이 여러 PC에 흩어진 상태",
+    category: "자료/문서",
+    visual: "files",
+    symptom: "카탈로그, 인증서, 견적서 양식, 도면이 PC와 메신저에 흩어져 있습니다.",
+    customerImpact: "고객에게 오래된 자료를 보내거나 담당자마다 다른 문서를 쓰게 됩니다.",
+    careAction: "자료실 구조와 문서 버전을 점검하고 필요한 경우 다운로드 페이지를 제안합니다.",
+  },
+  {
+    title: "매월 반복되는 엑셀 정리 작업",
+    category: "반복업무",
+    visual: "spreadsheet",
+    symptom: "매월 같은 파일을 열어 복사, 붙여넣기, 파일명 변경, 업로드용 변환을 반복합니다.",
+    customerImpact: "담당자 시간이 계속 소모되고 작은 입력 실수가 누적됩니다.",
+    careAction: "월간 리포트에 자동화 후보를 남기고 작은 도구로 줄일 수 있는 일을 제안합니다.",
   },
 ];
 
