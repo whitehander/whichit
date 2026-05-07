@@ -1,6 +1,5 @@
 export const contactInfo = {
-  phone: "000-0000-0000",
-  email: "contact@example.com",
+  email: "contact@whichit.kr",
 };
 
 export const seo = {
