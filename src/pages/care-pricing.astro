@@ -7,14 +7,14 @@ import { carePackages, monthlyReportItems } from "../data/catalog";
 ---
 
 <BaseLayout
-  title="IT 케어 금액과 리포트 | whichIT 우리 회사 IT 관리사"
+  title="IT 케어 금액과 리포트 | whichIT IT 자산 관리사"
   description="월간, 분기, 반기 IT 케어 금액과 매월 제공되는 IT 관리 리포트 구성을 안내합니다."
 >
   <Header />
   <main>
     <section class="section-shell pb-16 pt-14">
-      <div class="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
-        <div>
+      <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <div class="lg:max-w-none">
           <h1 class="section-title">IT 케어 금액과 리포트 구성</h1>
           <p class="section-lead mt-6">기본 원격 관리는 지속되고, 현장 방문 주기에 따라 월간·분기·반기 케어로 나뉩니다. 매월 관리한 내용은 리포트로 남깁니다.</p>
         </div>

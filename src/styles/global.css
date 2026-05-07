@@ -64,6 +64,10 @@ details summary::-webkit-details-marker {
   line-height: 1.12;
 }
 
+.section-title-wide {
+  font-size: clamp(2rem, 3vw, 2.8rem);
+}
+
 .section-lead {
   color: #4b5d70;
   font-size: 1.05rem;

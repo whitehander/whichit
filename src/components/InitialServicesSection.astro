@@ -12,7 +12,7 @@ import { mainPackages } from "../data/catalog";
     <div class="mt-10 grid gap-5 lg:grid-cols-2">
       {
         mainPackages.map((pkg) => (
-          <article class="catalog-card p-6">
+          <article class="catalog-card flex h-full flex-col p-6">
             <h3 class="text-2xl font-black text-slate-950">{pkg.name}</h3>
             <p class="mt-4 text-sm font-semibold leading-7 text-slate-600">{pkg.summary}</p>
             <div class="mt-6">
@@ -26,7 +26,7 @@ import { mainPackages } from "../data/catalog";
                 ))}
               </ul>
             </div>
-            <div class="mt-6 border-t border-slate-200 pt-5">
+            <div class="mt-auto border-t border-slate-200 pt-5">
               <p class="text-sm font-black text-slate-950">산출물</p>
               <p class="mt-2 text-sm font-semibold leading-6 text-slate-600">{pkg.deliverables.join(", ")}</p>
             </div>
