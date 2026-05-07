@@ -251,11 +251,25 @@ export const problemExamples = [
     careAction: "문의 연결 상태, 알림 수신자, 스팸 증가 여부를 월간 리포트에 남깁니다.",
   },
   {
+    title: "회사 메일 용량이 꽉 찬 상태",
+    image: "/problem-images/email-storage-risk.jpg",
+    symptom: "메일함 용량이 부족하거나 계정 설정이 꼬여 견적 문의 메일이 반송됩니다.",
+    customerImpact: "고객이 보낸 문의가 도착하지 않아 영업 기회를 놓칠 수 있습니다.",
+    careAction: "메일 용량, 수신 오류, 계정 정리 필요 여부를 확인하고 정리나 증설 방향을 안내합니다.",
+  },
+  {
     title: "퇴사자 계정이 아직 남아 있는 상태",
     image: "/problem-images/accounts-risk.jpg",
     symptom: "퇴사자, 예전 외주 담당자, 개인 계정이 관리자 목록에 남아 있습니다.",
     customerImpact: "나중에 수정이 필요할 때 접근 권한을 찾기 어렵고 관리 책임도 불명확해집니다.",
     careAction: "입사/퇴사와 담당자 변경 때 계정 상태를 확인하고 회사 소유 구조로 정리합니다.",
+  },
+  {
+    title: "소프트웨어 라이선스 범위를 모르는 상태",
+    image: "/problem-images/software-license-risk.jpg",
+    symptom: "고가로 구매한 업무 프로그램을 계약 범위보다 많이 쓰거나 퇴사자 계정에 남겨둡니다.",
+    customerImpact: "라이선스 위반으로 추가 비용이나 위약금이 생기고, 입사자 배정도 늦어질 수 있습니다.",
+    careAction: "사용자 수, 계약 범위, 입사/퇴사 변경 사항을 정리하고 필요한 라이선스 변경을 지원합니다.",
   },
   {
     title: "정기 결제 비용이 흩어진 상태",
