@@ -304,7 +304,7 @@ export const serviceRoles = [
     ],
   },
   {
-    title: "케어합니다",
+    title: "관리합니다",
     description: "반복적으로 확인하고 작게 고칠 일을 IT 케어 안에서 처리합니다.",
     items: [
       "홈페이지 문구 작은 수정",
@@ -319,8 +319,8 @@ export const serviceRoles = [
     ],
   },
   {
-    title: "큰 작업은 따로 진행합니다",
-    description: "1회성이지만 맡기기 애매한 IT/전산 작업은 부가서비스로 분리합니다.",
+    title: "작업해드립니다",
+    description: "필요하지만 외부에 맡기거나 담당자를 채용하기 애매한 작업을 도와드립니다.",
     items: [
       "홈페이지 리뉴얼",
       "PC/업무 장비 교체 세팅",

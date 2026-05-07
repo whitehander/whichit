@@ -13,7 +13,6 @@ const groupedServices = optionServices.reduce<Record<string, typeof optionServic
     <div class="max-w-3xl">
       <h2 class="text-3xl font-black leading-tight text-slate-950 md:text-4xl">구독 고객을 위한 1회성 IT/전산 작업</h2>
       <p class="section-lead mt-4">IT 케어로 상태를 관리하다가 큰 작업이 필요해지면 컨설팅, 실제 작업, 외부업체 미팅 조율까지 범위를 정해 진행합니다.</p>
-      <p class="mt-4 rounded-md border border-slate-200 bg-slate-50 p-4 text-sm font-bold leading-6 text-slate-700">IT 케어 고객은 이미 파악된 환경을 기준으로 필요한 범위만 산정합니다. 작업마다 범위와 난이도가 크게 달라 비용은 모두 개별 협의로 안내합니다.</p>
     </div>
     <div class="mt-12 grid gap-12">
       {
@@ -23,10 +22,7 @@ const groupedServices = optionServices.reduce<Record<string, typeof optionServic
             <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {services.map((service) => (
                 <article class="catalog-card flex h-full flex-col p-5">
-                  <div class="flex items-start justify-between gap-3">
-                    <h4 class="text-xl font-black leading-7 text-slate-950">{service.name}</h4>
-                    <span class="shrink-0 rounded-full bg-teal-50 px-3 py-1 text-xs font-black text-teal-700">{service.pricing}</span>
-                  </div>
+                  <h4 class="text-xl font-black leading-7 text-slate-950">{service.name}</h4>
                   <p class="mt-3 text-sm font-semibold leading-6 text-slate-600">{service.summary}</p>
                   <ul class="mt-5 grid gap-2">
                     {service.items.map((item) => (
