@@ -1,40 +1,45 @@
 ---
-import { problemGroups } from "../data/catalog";
+import { problemExamples } from "../data/catalog";
 ---
 
 <section class="bg-slate-50 py-16" id="problems">
   <div class="section-shell">
-    <div class="grid gap-6 lg:grid-cols-[0.86fr_1.14fr] lg:items-end">
-      <div>
-      <h2 class="text-3xl font-black leading-tight text-slate-950 md:text-4xl">대부분의 문제는 없어서가 아니라 관리되지 않아서 생깁니다.</h2>
-      </div>
-      <p class="section-lead mt-4">
-        핵심은 두 가지입니다. 흩어진 IT를 정리하고, 매일 반복되는 일을 줄이는 것입니다. 자세한 사례는 문제점 페이지에서 확인할 수 있습니다.
+    <div class="max-w-3xl">
+      <h2 class="text-3xl font-black leading-tight text-slate-950 md:text-4xl">혹시 이런 문제로 고민하고 있나요?</h2>
+      <p class="section-lead mt-5">
+        홈페이지 경고, 지도 검색 누락, 오래된 주소와 연락처, 퇴사자 계정, 흩어진 정기 결제처럼 작은 관리 공백이 고객 문의와 내부 업무를 막을 수 있습니다.
       </p>
     </div>
-    <div class="mt-8 grid gap-5 lg:grid-cols-2">
+    <div class="mt-10 grid gap-5 lg:grid-cols-3">
       {
-        problemGroups.map((group) => (
-          <article class="catalog-card p-6">
-            <h3 class="text-2xl font-black leading-tight text-slate-950">{group.title}</h3>
-            <p class="mt-4 text-sm font-semibold leading-7 text-slate-600">{group.summary}</p>
-            <ul class="mt-6 grid gap-3">
-              {group.items.slice(0, 3).map((item) => (
-                <li class="rounded-md border border-slate-200 bg-slate-50 px-4 py-3">
-                  <p class="text-sm font-extrabold leading-6 text-slate-800">{item}</p>
-                </li>
-              ))}
-            </ul>
+        problemExamples.map((example) => (
+          <article class="catalog-card flex h-full flex-col overflow-hidden">
+            <img
+              src={example.image}
+              alt={example.title}
+              class="aspect-[16/10] w-full bg-slate-100 object-cover"
+              loading="eager"
+            />
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="text-xl font-black leading-7 text-slate-950">{example.title}</h3>
+              <div class="mt-5 grid gap-4 pb-5">
+                <p class="text-sm font-semibold leading-6 text-slate-700">{example.symptom}</p>
+                <p class="text-sm font-semibold leading-6 text-slate-700">{example.customerImpact}</p>
+              </div>
+              <p class="mt-auto rounded-md border border-teal-200 bg-teal-50 p-3 text-sm font-bold leading-6 text-teal-900">
+                {example.careAction}
+              </p>
+            </div>
           </article>
         ))
       }
     </div>
     <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-      <a href="/problems/" class="focus-ring inline-flex items-center justify-center rounded-md bg-slate-950 px-5 py-3 text-sm font-black text-white transition hover:bg-slate-800">
-        문제점 자세히 보기
-      </a>
       <a href="/care/" class="focus-ring inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-black text-slate-900 transition hover:border-teal-500 hover:text-teal-700">
-        IT 케어 상세 보기
+        정기 케어 보기
+      </a>
+      <a href="/options/" class="focus-ring inline-flex items-center justify-center rounded-md bg-slate-950 px-5 py-3 text-sm font-black text-white transition hover:bg-slate-800">
+        부가서비스 보기
       </a>
     </div>
   </div>

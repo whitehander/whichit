@@ -21,7 +21,38 @@ body {
   background:
     linear-gradient(180deg, #f6f9fd 0%, #ffffff 460px),
     #ffffff;
+  line-break: strict;
+  overflow-wrap: break-word;
   text-rendering: optimizeLegibility;
+  word-break: keep-all;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+li,
+dt,
+dd,
+a,
+button,
+span {
+  overflow-wrap: break-word;
+  word-break: keep-all;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
 }
 
 ::selection {

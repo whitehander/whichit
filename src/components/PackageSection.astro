@@ -1,9 +1,7 @@
 ---
 import {
-  careOperations,
   carePackages,
   featuredPackage,
-  mainPackages,
   monthlyReportItems,
   onsiteCheckItems,
   remoteManagementItems,
@@ -19,22 +17,25 @@ import {
       </div>
       <p class="text-base font-semibold leading-8 text-slate-300">{featuredPackage.summary}</p>
     </div>
-    <article class="mt-10 grid gap-8 rounded-lg border border-teal-300/30 bg-white p-6 text-slate-950 shadow-2xl shadow-black/20 lg:grid-cols-[0.72fr_1.28fr] lg:p-8">
-      <div>
-        <p class="text-3xl font-black leading-tight tracking-normal">회사 IT를 설치형이 아니라 관리형으로 운영합니다.</p>
-        <p class="mt-4 text-sm font-semibold leading-7 text-slate-600">
-          도메인, 홈페이지, 인증서, 계정, 검색 등록 상태를 지속적으로 관리하고 정기적으로 점검합니다.
-        </p>
+
+    <article class="mt-10 rounded-lg border border-teal-300/30 bg-white p-6 text-slate-950 shadow-2xl shadow-black/20 lg:p-8">
+      <div class="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
+        <div>
+          <p class="text-3xl font-black leading-tight">회사 IT를 설치형이 아니라 관리형으로 운영합니다.</p>
+          <p class="mt-4 text-sm font-semibold leading-7 text-slate-600">
+            홈페이지, 보안 인증서, 지도, 검색 등록, 계정, 정기 결제 상태를 꾸준히 확인하고 매월 리포트로 남깁니다.
+          </p>
+        </div>
+        <ul class="grid gap-3 sm:grid-cols-2">
+          {
+            featuredPackage.items.slice(0, 6).map((item) => (
+              <li class="rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-black leading-6 text-slate-800">
+                {item}
+              </li>
+            ))
+          }
+        </ul>
       </div>
-      <ul class="grid gap-3 sm:grid-cols-2">
-        {
-          featuredPackage.items.map((item) => (
-            <li class="rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-black text-slate-800">
-              {item}
-            </li>
-          ))
-        }
-      </ul>
     </article>
 
     <div class="mt-12 grid gap-5 lg:grid-cols-3">
@@ -46,14 +47,14 @@ import {
             }`}
           >
             <h3 class="text-2xl font-black">{pkg.name}</h3>
-            <p class="mt-5 text-3xl font-black tracking-normal">{pkg.price}</p>
+            <p class="mt-5 text-3xl font-black">{pkg.price}</p>
             <dl class="mt-6 grid gap-3 text-sm font-semibold">
               <div class={`rounded-md p-3 ${index === 1 ? "bg-white/55" : "bg-white/[0.06]"}`}>
                 <dt class={index === 1 ? "text-slate-600" : "text-slate-400"}>현장 방문 주기</dt>
                 <dd class="mt-1 font-black">{pkg.visitCycle}</dd>
               </div>
               <div class={`rounded-md p-3 ${index === 1 ? "bg-white/55" : "bg-white/[0.06]"}`}>
-                <dt class={index === 1 ? "text-slate-600" : "text-slate-400"}>주요 내용</dt>
+                <dt class={index === 1 ? "text-slate-600" : "text-slate-400"}>기본 구성</dt>
                 <dd class="mt-1 font-black">{pkg.summary}</dd>
               </div>
               <div class={`rounded-md p-3 ${index === 1 ? "bg-white/55" : "bg-white/[0.06]"}`}>
@@ -73,7 +74,7 @@ import {
       <article class="rounded-lg border border-white/12 bg-white p-6 text-slate-950">
         <h3 class="text-2xl font-black">매월 관리 리포트를 제공합니다</h3>
         <p class="mt-3 text-sm font-semibold leading-7 text-slate-600">
-          IT 케어는 원격으로 상태를 보는 데서 끝나지 않습니다. 매월 확인한 항목과 조치가 필요한 일을 회사가 문서로 확인합니다.
+          점검한 항목과 조치가 필요한 일을 문서로 남겨 회사가 매월 관리 상태를 확인할 수 있게 합니다.
         </p>
         <dl class="mt-6 grid gap-4 sm:grid-cols-2">
           {
@@ -88,16 +89,14 @@ import {
       </article>
 
       <article class="rounded-lg border border-teal-300/35 bg-white/[0.06] p-6">
-        <div class="flex flex-col gap-2 border-b border-white/12 pb-5 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h3 class="text-2xl font-black">월간 IT 관리 리포트</h3>
-          </div>
-          <p class="text-sm font-semibold text-slate-300">관리 항목별 상태와 다음 조치</p>
+        <div class="border-b border-white/12 pb-5">
+          <h3 class="text-2xl font-black">월간 IT 관리 리포트 예시</h3>
+          <p class="mt-2 text-sm font-semibold text-slate-300">관리 항목별 상태와 다음 조치</p>
         </div>
         <div class="mt-5 grid gap-3">
           {
             sampleMonthlyReport.map((item) => (
-              <div class="grid gap-3 rounded-md border border-white/12 bg-white/[0.06] p-4 sm:grid-cols-[0.42fr_0.28fr_1fr] sm:items-start">
+              <div class="grid gap-3 rounded-md border border-white/12 bg-white/[0.06] p-4 sm:grid-cols-[0.4fr_0.24fr_1fr] sm:items-start">
                 <p class="text-sm font-black text-white">{item.area}</p>
                 <p class="w-fit rounded-full bg-teal-300 px-2.5 py-1 text-xs font-black text-slate-950">{item.status}</p>
                 <p class="text-sm font-semibold leading-6 text-slate-300">{item.detail}</p>
@@ -110,14 +109,14 @@ import {
 
     <div class="mt-12 grid gap-5 lg:grid-cols-2">
       <article class="rounded-lg border border-white/12 bg-white p-6 text-slate-950">
-        <h3 class="text-2xl font-black">기본 원격 관리 포함 항목</h3>
+        <h3 class="text-2xl font-black">상시 원격 관리</h3>
         <p class="mt-3 text-sm font-semibold leading-7 text-slate-600">
-          아래 항목은 방문 여부와 관계없이 지속적으로 관리합니다.
+          방문 여부와 관계없이 기본 상태를 지속적으로 확인합니다.
         </p>
-        <dl class="mt-6 grid gap-4">
+        <dl class="mt-6 grid gap-4 sm:grid-cols-2">
           {
             remoteManagementItems.map((item) => (
-              <div class="border-t border-slate-200 pt-4 first:border-t-0 first:pt-0">
+              <div class="border-t border-slate-200 pt-4">
                 <dt class="text-sm font-black text-slate-950">{item.name}</dt>
                 <dd class="mt-1 text-sm font-semibold leading-6 text-slate-600">{item.text}</dd>
               </div>
@@ -127,14 +126,14 @@ import {
       </article>
 
       <article class="rounded-lg border border-white/12 bg-white p-6 text-slate-950">
-        <h3 class="text-2xl font-black">현장 방문 점검 포함 항목</h3>
+        <h3 class="text-2xl font-black">현장 집중 점검</h3>
         <p class="mt-3 text-sm font-semibold leading-7 text-slate-600">
-          방문 시에는 운영 개선과 자동화 가능성 중심으로 점검합니다.
+          방문 시에는 운영 변화와 개선 가능성을 함께 확인합니다.
         </p>
-        <dl class="mt-6 grid gap-4">
+        <dl class="mt-6 grid gap-4 sm:grid-cols-2">
           {
             onsiteCheckItems.map((item) => (
-              <div class="border-t border-slate-200 pt-4 first:border-t-0 first:pt-0">
+              <div class="border-t border-slate-200 pt-4">
                 <dt class="text-sm font-black text-slate-950">{item.name}</dt>
                 <dd class="mt-1 text-sm font-semibold leading-6 text-slate-600">{item.text}</dd>
               </div>
@@ -142,54 +141,6 @@ import {
           }
         </dl>
       </article>
-    </div>
-
-    <div class="mt-12">
-      <h3 class="text-2xl font-black">실제 운영 방식</h3>
-      <div class="mt-6 grid gap-3 md:grid-cols-5">
-        {
-          careOperations.map((item) => (
-            <div class="rounded-md border border-white/12 bg-white/[0.06] p-4">
-              <p class="text-sm font-black text-teal-200">{item.cycle}</p>
-              <p class="mt-2 text-sm font-semibold leading-6 text-slate-300">{item.text}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-
-    <div class="mt-16 max-w-3xl">
-      <h3 class="text-3xl font-black">처음 정리가 필요한 경우</h3>
-      <p class="mt-4 text-sm font-semibold leading-7 text-slate-300">
-        정기 관리 전에 계정, 지출, 결제일, 업체 연락처가 흩어져 있다면 먼저 관리 가능한 상태로 정리합니다.
-      </p>
-    </div>
-    <div class="mt-8 grid gap-5 lg:grid-cols-2">
-      {
-        mainPackages.map((pkg) => (
-          <article class="rounded-lg border border-white/12 bg-white/[0.06] p-6">
-            <h4 class="text-2xl font-black">{pkg.name}</h4>
-            <p class="mt-4 text-sm font-semibold leading-7 text-slate-300">{pkg.summary}</p>
-            <div class="mt-6">
-              <p class="text-sm font-black text-white">포함 항목</p>
-              <ul class="mt-3 grid gap-2">
-                {pkg.items.map((item) => (
-                  <li class="flex gap-3 text-sm font-semibold leading-6 text-slate-300">
-                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-300"></span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            {"deliverables" in pkg && pkg.deliverables ? (
-              <div class="mt-6 border-t border-white/10 pt-5">
-                <p class="text-sm font-black text-white">산출물</p>
-                <p class="mt-2 text-sm font-semibold leading-6 text-slate-300">{pkg.deliverables.join(", ")}</p>
-              </div>
-            ) : null}
-          </article>
-        ))
-      }
     </div>
   </div>
 </section>
