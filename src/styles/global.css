@@ -38,13 +38,6 @@ details summary::-webkit-details-marker {
   width: min(1120px, calc(100% - 32px));
 }
 
-.section-kicker {
-  color: #0f766e;
-  font-size: 0.875rem;
-  font-weight: 800;
-  letter-spacing: 0;
-}
-
 .section-title {
   color: #101f34;
   font-size: clamp(2rem, 4vw, 3.5rem);

@@ -9,13 +9,13 @@
     "preview": "astro preview",
     "deploy": "npm run build && npx wrangler pages deploy dist --project-name whichit --branch main"
   },
-  "description": "30명 미만 회사를 위한 비상주 IT 관리실 서비스 카탈로그",
+  "description": "30명 미만 회사를 위한 우리 회사 IT 관리실 서비스 카탈로그",
   "keywords": [
-    "비상주 IT 관리",
+    "우리 회사 IT 관리실",
     "30명 미만 IT 관리",
     "IT 자산 진단",
-    "계정 권한 정리",
-    "도메인 관리"
+    "회사 계정 정리",
+    "홈페이지 주소 관리"
   ],
   "author": "whichIT",
   "license": "UNLICENSED",

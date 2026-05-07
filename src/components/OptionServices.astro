@@ -5,7 +5,6 @@ import { optionServices } from "../data/catalog";
 <section class="py-20" id="options">
   <div class="section-shell">
     <div class="max-w-3xl">
-      <p class="section-kicker mb-3">옵션 서비스</p>
       <h2 class="text-3xl font-black leading-tight text-slate-950 md:text-4xl">필요할 때만 선택하는 옵션 서비스</h2>
       <p class="section-lead mt-4">
         홈페이지와 자동화는 메인이 아니라 운영 정상화 이후 필요한 범위만 진행합니다.
@@ -16,7 +15,6 @@ import { optionServices } from "../data/catalog";
         optionServices.map((service) => (
           <article class="catalog-card p-5">
             <h3 class="text-xl font-black leading-7 text-slate-950">{service.name}</h3>
-            <p class="mt-3 text-sm font-black text-teal-700">{service.price}</p>
             <ul class="mt-5 grid gap-2">
               {service.items.map((item) => (
                 <li class="text-sm font-semibold leading-6 text-slate-600">{item}</li>
