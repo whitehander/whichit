@@ -11,8 +11,8 @@ const groupedServices = optionServices.reduce<Record<string, typeof optionServic
 <section class="py-20" id="options">
   <div class="section-shell">
     <div class="max-w-3xl">
-      <h2 class="text-3xl font-black leading-tight text-slate-950 md:text-4xl">구독 고객을 위한 1회성 IT/전산 작업</h2>
-      <p class="section-lead mt-4">IT 케어로 상태를 관리하다가 큰 작업이 필요해지면 컨설팅, 실제 작업, 외부업체 미팅 조율까지 범위를 정해 진행합니다.</p>
+      <h2 class="text-3xl font-black leading-tight text-slate-950 md:text-4xl">IT 케어 고객에게 이어서 지원하는 작업</h2>
+      <p class="section-lead mt-4">정기 점검 중 발견되거나 고객사에서 필요성을 느낀 작업은 요구사항부터 먼저 정리합니다. 직접 진행할 수 있는 일은 필요한 범위만 수행하고, 외부업체가 더 맞는 일은 업체 선정, 견적 검토, 미팅 조율까지 함께해 과한 범위와 비용을 줄입니다.</p>
     </div>
     <div class="mt-12 grid gap-12">
       {
@@ -26,7 +26,10 @@ const groupedServices = optionServices.reduce<Record<string, typeof optionServic
                   <p class="mt-3 text-sm font-semibold leading-6 text-slate-600">{service.summary}</p>
                   <ul class="mt-5 grid gap-2">
                     {service.items.map((item) => (
-                      <li class="text-sm font-semibold leading-6 text-slate-600">{item}</li>
+                      <li class="flex gap-3 text-sm font-semibold leading-6 text-slate-600">
+                        <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-500"></span>
+                        <span>{item}</span>
+                      </li>
                     ))}
                   </ul>
                 </article>

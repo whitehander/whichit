@@ -806,7 +806,7 @@ export const mainPackages = [
 
 export const optionServices = [
   {
-    category: "큰 전환 작업",
+    category: "비용과 영향이 큰 작업",
     name: "홈페이지 리뉴얼",
     pricing: "개별 협의",
     summary: "작은 수정으로 해결하기 어려운 홈페이지를 새 구조로 다시 만듭니다.",
@@ -821,7 +821,7 @@ export const optionServices = [
     ],
   },
   {
-    category: "큰 전환 작업",
+    category: "비용과 영향이 큰 작업",
     name: "자료 백업/관리 시스템 구성",
     pricing: "개별 협의",
     summary: "중요 문서를 찾기 쉽고 복구 가능한 구조로 묶고 백업 체계를 만듭니다.",
