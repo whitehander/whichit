@@ -36,7 +36,7 @@ const toneClass = (tone: string) => {
 
 <BaseLayout
   title="IT 케어 리포트 | whichIT 우리 회사 IT 관리사"
-  description="홈페이지, 보안 인증서, 지도, 검색 등록, 계정, 정기 결제 상태를 매월 확인해 전달하는 IT 케어 리포트 예시입니다."
+  description="홈페이지, 보안 인증서, 지도, 검색 등록, 검색 유입, 계정, 정기 결제 상태를 매월 확인해 전달하는 IT 케어 리포트 예시입니다."
 >
   <Header />
   <main>
@@ -102,13 +102,66 @@ const toneClass = (tone: string) => {
     </section>
 
     <section class="section-shell py-16">
+      <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+        <div>
+          <h2 class="text-3xl font-black leading-tight text-slate-950 md:text-4xl">검색 유입 요약</h2>
+          <p class="section-lead mt-5">네이버와 구글에서 어떤 검색어로 들어왔는지, 어느 시간대에 유입이 많은지 함께 정리합니다.</p>
+        </div>
+
+        <article class="catalog-card p-6">
+          <div class="grid gap-3 sm:grid-cols-4">
+            <div class="rounded-md border border-teal-200 bg-teal-50 p-4">
+              <p class="text-xs font-black text-slate-600">총 검색 유입</p>
+              <p class="mt-1 text-2xl font-black text-slate-950">{careReport.searchTraffic.total}</p>
+            </div>
+            <div class="rounded-md border border-slate-200 bg-slate-50 p-4">
+              <p class="text-xs font-black text-slate-600">주요 포털</p>
+              <p class="mt-1 text-2xl font-black text-slate-950">{careReport.searchTraffic.topPortal}</p>
+            </div>
+            <div class="rounded-md border border-slate-200 bg-slate-50 p-4">
+              <p class="text-xs font-black text-slate-600">주요 검색어</p>
+              <p class="mt-1 text-xl font-black leading-tight text-slate-950">{careReport.searchTraffic.topKeyword}</p>
+            </div>
+            <div class="rounded-md border border-slate-200 bg-slate-50 p-4">
+              <p class="text-xs font-black text-slate-600">많은 시간대</p>
+              <p class="mt-1 whitespace-nowrap text-xl font-black text-slate-950">{careReport.searchTraffic.peakTime}</p>
+            </div>
+          </div>
+
+          <div class="mt-6 overflow-hidden rounded-lg border border-slate-200">
+            <div class="hidden grid-cols-[0.3fr_0.18fr_0.18fr_0.14fr_0.2fr] border-b border-slate-200 bg-teal-50 px-5 py-4 text-sm font-black text-slate-800 lg:grid">
+              <p>검색어</p>
+              <p>포털</p>
+              <p>시간대</p>
+              <p>유입</p>
+              <p>해석</p>
+            </div>
+            <div class="divide-y divide-slate-200">
+              {
+                careReport.searchTraffic.rows.map((row) => (
+                  <article class="grid gap-3 bg-white p-5 lg:grid-cols-[0.3fr_0.18fr_0.18fr_0.14fr_0.2fr] lg:items-start">
+                    <p class="text-sm font-black text-slate-950">{row.keyword}</p>
+                    <p class="text-sm font-semibold leading-6 text-slate-700">{row.portal}</p>
+                    <p class="text-sm font-semibold leading-6 text-slate-700">{row.time}</p>
+                    <p class="text-sm font-black leading-6 text-teal-700">{row.visits}</p>
+                    <p class="text-sm font-semibold leading-6 text-slate-600">{row.note}</p>
+                  </article>
+                ))
+              }
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-shell py-16">
       <div class="max-w-3xl">
         <h2 class="text-3xl font-black leading-tight text-slate-950 md:text-4xl">점검 항목별 상태</h2>
         <p class="section-lead mt-5">홈페이지, 지도, 검색, 계정, 비용처럼 놓치기 쉬운 항목을 같은 기준으로 확인합니다.</p>
       </div>
 
       <div class="mt-10 overflow-hidden rounded-lg border border-slate-200 bg-white">
-        <div class="hidden grid-cols-[0.24fr_0.16fr_0.34fr_0.26fr] border-b border-slate-200 bg-slate-950 px-5 py-4 text-sm font-black text-white lg:grid">
+        <div class="hidden grid-cols-[0.24fr_0.16fr_0.34fr_0.26fr] border-b border-slate-200 bg-teal-50 px-5 py-4 text-sm font-black text-slate-800 lg:grid">
           <p>항목</p>
           <p>상태</p>
           <p>확인 내용</p>
@@ -129,37 +182,37 @@ const toneClass = (tone: string) => {
       </div>
     </section>
 
-    <section class="bg-slate-950 py-16 text-white">
+    <section class="bg-slate-50 py-16">
       <div class="section-shell grid gap-5 lg:grid-cols-3">
-        <article class="rounded-lg border border-white/12 bg-white/[0.06] p-6">
-          <h2 class="text-2xl font-black">이번 달 조치</h2>
+        <article class="catalog-card p-6">
+          <h2 class="text-2xl font-black text-slate-950">이번 달 조치</h2>
           <div class="mt-6 grid gap-4">
             {
               careReport.completedActions.map((item) => (
-                <div class="border-t border-white/12 pt-4">
-                  <h3 class="text-sm font-black text-white">{item.title}</h3>
-                  <p class="mt-2 text-sm font-semibold leading-6 text-slate-300">{item.detail}</p>
+                <div class="border-t border-slate-200 pt-4">
+                  <h3 class="text-sm font-black text-slate-950">{item.title}</h3>
+                  <p class="mt-2 text-sm font-semibold leading-6 text-slate-600">{item.detail}</p>
                 </div>
               ))
             }
           </div>
         </article>
 
-        <article class="rounded-lg border border-white/12 bg-white/[0.06] p-6">
-          <h2 class="text-2xl font-black">다음 달 확인할 일</h2>
+        <article class="catalog-card p-6">
+          <h2 class="text-2xl font-black text-slate-950">다음 달 확인할 일</h2>
           <div class="mt-6 grid gap-4">
             {
               careReport.nextActions.map((item) => (
-                <div class="border-t border-white/12 pt-4">
-                  <h3 class="text-sm font-black text-white">{item.title}</h3>
-                  <p class="mt-2 text-sm font-semibold leading-6 text-slate-300">{item.detail}</p>
+                <div class="border-t border-slate-200 pt-4">
+                  <h3 class="text-sm font-black text-slate-950">{item.title}</h3>
+                  <p class="mt-2 text-sm font-semibold leading-6 text-slate-600">{item.detail}</p>
                 </div>
               ))
             }
           </div>
         </article>
 
-        <article class="rounded-lg border border-teal-300/35 bg-teal-300 p-6 text-slate-950">
+        <article class="rounded-lg border border-teal-200 bg-teal-100 p-6 text-slate-950">
           <h2 class="text-2xl font-black">개선 제안</h2>
           <div class="mt-6 grid gap-4">
             {
@@ -183,7 +236,7 @@ const toneClass = (tone: string) => {
         </div>
         <a
           href={`mailto:${contactInfo.email}`}
-          class="focus-ring inline-flex items-center justify-center rounded-md bg-slate-950 px-5 py-3 text-sm font-black text-white transition hover:bg-slate-800"
+          class="focus-ring inline-flex items-center justify-center rounded-md bg-teal-700 px-5 py-3 text-sm font-black text-white transition hover:bg-teal-800"
         >
           리포트 상담하기
         </a>

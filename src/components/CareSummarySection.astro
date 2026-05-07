@@ -13,10 +13,10 @@ const summaryCards = [
     link: "부가서비스 보기",
   },
   {
-    title: "AI활용",
+    title: "AI 컨설팅",
     text: "제품자료, 인증서, 메뉴얼, 반복 문서 작업을 AI로 더 빨리 찾고 정리할 수 있는 업무 환경을 안내합니다.",
     href: "/ai/",
-    link: "AI활용 보기",
+    link: "AI 컨설팅 보기",
   },
   {
     title: "문의",
@@ -27,15 +27,15 @@ const summaryCards = [
 ];
 ---
 
-<section class="bg-slate-950 py-20 text-white" id="summary-links">
+<section class="bg-slate-50 py-20" id="summary-links">
   <div class="section-shell">
     <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
       {
         summaryCards.map((card) => (
-          <article class="rounded-lg border border-white/12 bg-white/[0.06] p-6">
-            <h3 class="text-2xl font-black">{card.title}</h3>
-            <p class="mt-4 min-h-24 text-sm font-semibold leading-7 text-slate-300">{card.text}</p>
-            <a href={card.href} class="focus-ring mt-6 inline-flex items-center justify-center rounded-md bg-teal-400 px-5 py-3 text-sm font-black text-slate-950 transition hover:bg-teal-300">
+          <article class="catalog-card p-6">
+            <h3 class="text-2xl font-black text-slate-950">{card.title}</h3>
+            <p class="mt-4 min-h-24 text-sm font-semibold leading-7 text-slate-600">{card.text}</p>
+            <a href={card.href} class="focus-ring mt-6 inline-flex items-center justify-center rounded-md bg-teal-700 px-5 py-3 text-sm font-black text-white transition hover:bg-teal-800">
               {card.link}
             </a>
           </article>

@@ -26,7 +26,7 @@ export const seo = {
     "구글 지도 등록",
     "회사 이름 검색 등록",
     "반복업무 자동화",
-    "회사 AI 활용",
+    "회사 AI 컨설팅",
     "AI 자료 검색",
     "AI 문서 검색",
   ],
@@ -37,7 +37,7 @@ export const navItems = [
   { label: "IT 케어", href: "/care/" },
   { label: "비용", href: "/care-pricing/" },
   { label: "부가서비스", href: "/options/" },
-  { label: "AI활용", href: "/ai/" },
+  { label: "AI 컨설팅", href: "/ai/" },
   { label: "문의", href: "/contact/" },
 ];
 
@@ -62,7 +62,7 @@ export const companyProfile = {
 };
 
 export const aiIntro = {
-  title: "AI를 새로 배우기보다, 회사 업무에 바로 쓰기 쉽게 정리합니다.",
+  title: "AI는 멀리 있는 기술이 아니라, 지금 하는 일을 더 쉽게 만드는 도구입니다.",
   summary:
     "회사 계정으로 사용할 환경을 만들고, 제품자료와 내부 문서를 찾기 쉽게 정리한 뒤, 문서 초안과 반복업무 보조에 필요한 만큼만 AI를 붙입니다.",
 };
@@ -373,6 +373,10 @@ export const remoteManagementItems = [
     text: "네이버와 구글 검색 등록 상태를 점검합니다.",
   },
   {
+    name: "검색 유입 확인",
+    text: "네이버와 구글에서 들어온 검색어, 시간대, 유입 변화를 정리합니다.",
+  },
+  {
     name: "네이버 지도/플레이스 관리",
     text: "회사 기본 정보와 연결 상태를 확인합니다.",
   },
@@ -420,6 +424,10 @@ export const monthlyReportItems = [
     text: "네이버/구글 검색 등록, 지도 정보, 회사명·주소·전화번호 노출 상태를 확인합니다.",
   },
   {
+    name: "검색 유입 요약",
+    text: "네이버/구글 등 포털별 유입, 많이 검색된 단어, 문의가 많은 시간대를 정리합니다.",
+  },
+  {
     name: "로그인 계정 변경 내역",
     text: "직원 입사/퇴사, 담당자 변경, 관리 계정 상태를 정리합니다.",
   },
@@ -448,7 +456,7 @@ export const careReport = {
   period: "2026.05.01 ~ 2026.05.31",
   preparedAt: "2026.05.31",
   manager: "whichIT IT 케어",
-  headline: "홈페이지와 지도 정보는 정상입니다. 보안 인증서는 다음 달 갱신 확인이 필요합니다.",
+  headline: "홈페이지와 지도 정보는 정상입니다. 보안 인증서는 다음 달 갱신 확인이 필요하고, 회사명 검색 유입은 오전 시간대에 집중되었습니다.",
   summary: [
     { label: "정상", value: "8건", tone: "stable" },
     { label: "확인 필요", value: "3건", tone: "warning" },
@@ -459,6 +467,7 @@ export const careReport = {
     "주요 홈페이지 접속과 문의 연결은 정상입니다.",
     "보안 인증서 만료 예정일이 가까워 다음 달 갱신 확인이 필요합니다.",
     "네이버 지도 영업시간 변경은 반영 완료했습니다.",
+    "네이버와 구글 검색 유입은 회사명 직접 검색이 가장 많고 오전 10시~12시에 집중되었습니다.",
     "퇴사자 계정 1건은 회사 확인 후 권한 정리가 필요합니다.",
   ],
   checkItems: [
@@ -491,6 +500,12 @@ export const careReport = {
       status: "정상",
       summary: "회사명 검색 시 홈페이지와 지도 정보가 함께 노출됩니다.",
       action: "검색에 보이는 소개 문구는 다음 방문 점검 때 개선 여부를 검토합니다.",
+    },
+    {
+      area: "검색 유입",
+      status: "정상",
+      summary: "네이버 83회, 구글 43회 유입이 확인되었고 회사명과 제품명 검색이 대부분입니다.",
+      action: "제품명 검색 유입이 늘어나는지 다음 달에도 같은 기준으로 비교합니다.",
     },
     {
       area: "로그인 계정",
@@ -528,7 +543,54 @@ export const careReport = {
       title: "검색 등록 상태 확인",
       detail: "회사명 검색 시 홈페이지와 지도 정보가 연결되는지 확인했습니다.",
     },
+    {
+      title: "검색 유입 요약 정리",
+      detail: "네이버/구글 유입, 주요 검색어, 시간대별 변화를 리포트에 추가했습니다.",
+    },
   ],
+  searchTraffic: {
+    total: "126회",
+    topPortal: "네이버",
+    topKeyword: "샘플테크 소화기",
+    peakTime: "10:00~12:00",
+    rows: [
+      {
+        keyword: "샘플테크",
+        portal: "네이버",
+        time: "09:00~11:00",
+        visits: "38회",
+        note: "회사명 직접 검색",
+      },
+      {
+        keyword: "샘플테크 소화기",
+        portal: "네이버",
+        time: "10:00~12:00",
+        visits: "31회",
+        note: "제품명 포함 검색",
+      },
+      {
+        keyword: "ABC 소화기 인증서",
+        portal: "구글",
+        time: "13:00~15:00",
+        visits: "22회",
+        note: "자료 확인 목적",
+      },
+      {
+        keyword: "샘플테크 위치",
+        portal: "네이버 지도",
+        time: "15:00~17:00",
+        visits: "18회",
+        note: "방문 전 주소 확인",
+      },
+      {
+        keyword: "샘플테크 고객센터",
+        portal: "구글",
+        time: "11:00~13:00",
+        visits: "17회",
+        note: "연락처 확인",
+      },
+    ],
+  },
   nextActions: [
     {
       title: "보안 인증서 갱신 확인",

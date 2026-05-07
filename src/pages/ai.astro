@@ -2,13 +2,13 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { aiIntro, aiPrinciples, aiServices, aiUseCases } from "../data/catalog";
+import { aiPrinciples, aiServices, aiUseCases } from "../data/catalog";
 
 const aiUseCasesJson = JSON.stringify(aiUseCases).replaceAll("<", "\\u003c");
 ---
 
 <BaseLayout
-  title="AI 활용 | whichIT 우리 회사 IT 관리사"
+  title="AI 컨설팅 | whichIT 우리 회사 IT 관리사"
   description="회사 계정 기반 AI 업무 환경 세팅, 제품자료·인증서·메뉴얼 AI 검색, 문서 초안과 반복업무 보조를 필요한 만큼 적용합니다."
 >
   <Header />
@@ -19,21 +19,21 @@ const aiUseCasesJson = JSON.stringify(aiUseCases).replaceAll("<", "\\u003c");
         <p class="section-lead mt-6">제품자료, 인증서, 메뉴얼, 반복 문서처럼 자주 찾고 다시 쓰는 업무를 실제 화면처럼 확인할 수 있습니다.</p>
       </div>
       <div class="mt-10 grid gap-5 lg:grid-cols-[0.85fr_1.15fr]" data-ai-demo>
-        <div class="grid gap-3" aria-label="AI 활용 사례 선택">
+        <div class="grid gap-3" aria-label="AI 컨설팅 사례 선택">
           {
             aiUseCases.map((item, index) => (
               <button
                 type="button"
                 class={`focus-ring rounded-md border p-5 text-left transition ${
                   index === 0
-                    ? "border-slate-950 bg-slate-950 text-white"
+                    ? "border-teal-400 bg-teal-50 text-slate-950"
                     : "border-slate-200 bg-white text-slate-950 hover:border-teal-400"
                 }`}
                 data-ai-case={index}
                 aria-pressed={index === 0 ? "true" : "false"}
               >
                 <span class="block text-lg font-black">{item.title}</span>
-                <span class={`mt-2 block text-sm font-semibold leading-6 ${index === 0 ? "text-slate-300" : "text-slate-600"}`}>
+                <span class={`mt-2 block text-sm font-semibold leading-6 ${index === 0 ? "text-slate-700" : "text-slate-600"}`}>
                   {item.description}
                 </span>
               </button>
@@ -42,7 +42,7 @@ const aiUseCasesJson = JSON.stringify(aiUseCases).replaceAll("<", "\\u003c");
         </div>
 
         <article class="catalog-card overflow-hidden">
-          <div class="border-b border-slate-200 bg-slate-950 px-5 py-4 text-white">
+          <div class="border-b border-slate-200 bg-teal-50 px-5 py-4 text-slate-950">
             <h2 class="text-sm font-black">회사 자료 AI 검색 화면</h2>
           </div>
           <div class="grid gap-5 p-5">
@@ -56,7 +56,7 @@ const aiUseCasesJson = JSON.stringify(aiUseCases).replaceAll("<", "\\u003c");
             </div>
             <button
               type="button"
-              class="focus-ring inline-flex w-full items-center justify-center rounded-md bg-slate-950 px-5 py-3 text-sm font-black text-white transition hover:bg-slate-800 sm:w-fit"
+              class="focus-ring inline-flex w-full items-center justify-center rounded-md bg-teal-700 px-5 py-3 text-sm font-black text-white transition hover:bg-teal-800 sm:w-fit"
               data-ai-run
             >
               질문 실행
@@ -74,38 +74,11 @@ const aiUseCasesJson = JSON.stringify(aiUseCases).replaceAll("<", "\\u003c");
       </div>
     </section>
 
-    <section class="bg-slate-50 py-16">
-      <div class="section-shell grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
-        <div>
-          <h2 class="text-3xl font-black leading-tight text-slate-950 md:text-4xl">{aiIntro.title}</h2>
-          <p class="section-lead mt-6">{aiIntro.summary}</p>
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="/contact/" class="focus-ring inline-flex items-center justify-center rounded-md bg-slate-950 px-5 py-3 text-sm font-black text-white transition hover:bg-slate-800">
-              AI 활용 문의하기
-            </a>
-            <a href="#services" class="focus-ring inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-black text-slate-900 transition hover:border-teal-500 hover:text-teal-700">
-              서비스 방식 보기
-            </a>
-          </div>
-        </div>
-
-        <article class="catalog-card p-6">
-          <h2 class="text-2xl font-black leading-tight text-slate-950">AI는 멀리 있는 기술이 아니라, 지금 하는 일을 더 쉽게 만드는 도구입니다.</h2>
-          <p class="mt-4 text-sm font-semibold leading-7 text-slate-600">제품자료, 인증서, 메뉴얼처럼 자주 찾는 문서부터 시작하면 부담은 낮고 체감 효과는 빠르게 확인할 수 있습니다.</p>
-          <ul class="mt-6 grid gap-3">
-            <li class="rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-black leading-6 text-slate-800">회사 계정과 사용 기준 정리</li>
-            <li class="rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-black leading-6 text-slate-800">자주 쓰는 자료부터 검색 가능하게 구성</li>
-            <li class="rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-black leading-6 text-slate-800">담당자가 확인하고 수정하는 업무 보조 방식</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
     <section class="py-16" id="services">
       <div class="section-shell">
         <div class="max-w-3xl">
-          <h2 class="text-3xl font-black leading-tight text-slate-950 md:text-4xl">필요한 만큼만 업무에 붙입니다.</h2>
-          <p class="section-lead mt-5">계정 세팅, 문서 검색, 문서 초안, 반복업무 보조를 회사 상황에 맞춰 작게 시작합니다.</p>
+          <h2 class="text-3xl font-black leading-tight text-slate-950 md:text-4xl">AI는 멀리 있는 기술이 아니라, 지금 하는 일을 더 쉽게 만드는 도구입니다.</h2>
+          <p class="section-lead mt-5">계정 세팅, 문서 검색, 문서 초안, 반복업무 보조를 회사 상황에 맞춰 필요한 범위부터 정리합니다.</p>
         </div>
         <div class="mt-10 grid gap-5 md:grid-cols-2">
           {
@@ -128,16 +101,16 @@ const aiUseCasesJson = JSON.stringify(aiUseCases).replaceAll("<", "\\u003c");
       </div>
     </section>
 
-    <section class="bg-slate-950 py-16 text-white">
+    <section class="bg-teal-50 py-16">
       <div class="section-shell grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
         <div>
-          <h2 class="text-3xl font-black leading-tight md:text-4xl">안전하게 작게 시작합니다.</h2>
-          <p class="mt-5 text-base font-semibold leading-8 text-slate-300">whichIT는 AI를 대신 운영하는 방식보다, 회사가 직접 소유하고 관리할 수 있는 사용 환경을 만드는 방향을 우선합니다.</p>
+          <h2 class="text-3xl font-black leading-tight text-slate-950 md:text-4xl">안전하게 작게 시작합니다.</h2>
+          <p class="mt-5 text-base font-semibold leading-8 text-slate-600">whichIT는 AI를 대신 운영하는 방식보다, 회사가 직접 소유하고 관리할 수 있는 사용 환경을 만드는 방향을 우선합니다.</p>
         </div>
         <div class="grid gap-3">
           {
             aiPrinciples.map((item) => (
-              <div class="rounded-md border border-white/12 bg-white/[0.06] px-5 py-4 text-sm font-bold leading-7 text-slate-200">
+              <div class="rounded-md border border-slate-200 bg-white px-5 py-4 text-sm font-bold leading-7 text-slate-700">
                 {item}
               </div>
             ))
@@ -203,12 +176,12 @@ const aiUseCasesJson = JSON.stringify(aiUseCases).replaceAll("<", "\\u003c");
           const active = index === activeIndex;
           button.setAttribute("aria-pressed", active ? "true" : "false");
           button.className = active
-            ? "focus-ring rounded-md border p-5 text-left transition border-slate-950 bg-slate-950 text-white"
+            ? "focus-ring rounded-md border p-5 text-left transition border-teal-400 bg-teal-50 text-slate-950"
             : "focus-ring rounded-md border p-5 text-left transition border-slate-200 bg-white text-slate-950 hover:border-teal-400";
           const description = button.querySelector("span + span");
           if (description) {
             description.className = active
-              ? "mt-2 block text-sm font-semibold leading-6 text-slate-300"
+              ? "mt-2 block text-sm font-semibold leading-6 text-slate-700"
               : "mt-2 block text-sm font-semibold leading-6 text-slate-600";
           }
         });

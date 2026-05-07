@@ -35,20 +35,20 @@ const statusClass = (status: string) => {
 };
 
 const shellClass = isDark
-  ? "rounded-lg border border-teal-300/35 bg-white/[0.06] p-6 text-white shadow-2xl shadow-black/30"
+  ? "rounded-lg border border-teal-200 bg-teal-50 p-6 text-slate-950 shadow-2xl shadow-slate-950/10"
   : "rounded-lg border border-slate-200 bg-white p-5 shadow-2xl shadow-slate-950/15 ring-1 ring-slate-100";
 const bodyClass = "grid gap-5";
-const mutedTextClass = isDark ? "text-slate-300" : "text-slate-600";
+const mutedTextClass = isDark ? "text-slate-600" : "text-slate-600";
 const cardClass = isDark
-  ? "rounded-md border border-white/12 bg-white/[0.06] p-4"
+  ? "rounded-md border border-teal-200 bg-white p-4"
   : "rounded-md border border-slate-200 bg-slate-50 p-4";
-const itemTitleClass = isDark ? "text-white" : "text-slate-950";
+const itemTitleClass = "text-slate-950";
 ---
 
 <article class={shellClass}>
   {
     !isDark && heading && (
-      <div class="border-b border-slate-200 bg-slate-950 px-5 py-4 text-white">
+      <div class="border-b border-slate-200 bg-teal-50 px-5 py-4 text-slate-950">
         <p class="text-sm font-black">{heading}</p>
       </div>
     )
@@ -57,13 +57,13 @@ const itemTitleClass = isDark ? "text-white" : "text-slate-950";
     {
       isDark && heading && (
         <div>
-          <p class="text-sm font-black text-teal-200">{heading}</p>
+          <p class="text-sm font-black text-teal-700">{heading}</p>
         </div>
       )
     }
     <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
       <div>
-        <h3 class={`text-2xl font-black leading-tight ${isDark ? "text-white" : "text-slate-950"}`}>
+        <h3 class="text-2xl font-black leading-tight text-slate-950">
           {careReport.month} IT 케어 리포트
         </h3>
         {description && <p class={`mt-2 text-sm font-semibold leading-6 ${mutedTextClass}`}>{description}</p>}
@@ -72,8 +72,8 @@ const itemTitleClass = isDark ? "text-white" : "text-slate-950";
         href="/report/"
         class={`focus-ring inline-flex shrink-0 items-center justify-center rounded-md px-4 py-3 text-sm font-black transition ${
           isDark
-            ? "bg-teal-300 text-slate-950 hover:bg-teal-200"
-            : "bg-slate-950 text-white hover:bg-slate-800"
+            ? "bg-teal-700 text-white hover:bg-teal-800"
+            : "bg-teal-700 text-white hover:bg-teal-800"
         }`}
       >
         실제 리포트 보기
@@ -103,6 +103,21 @@ const itemTitleClass = isDark ? "text-white" : "text-slate-950";
           </div>
         ))
       }
+    </div>
+
+    <div class="rounded-md border border-teal-200 bg-teal-50 p-4">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="text-sm font-black text-slate-950">검색 유입</p>
+          <p class="mt-1 text-sm font-semibold leading-6 text-slate-600">
+            네이버/구글 검색어, 포털, 시간대를 함께 확인합니다.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-sm font-black text-slate-950 sm:min-w-48">
+          <span class="whitespace-nowrap rounded-md bg-white px-3 py-2 text-center">총 {careReport.searchTraffic.total}</span>
+          <span class="whitespace-nowrap rounded-md bg-white px-3 py-2 text-center">{careReport.searchTraffic.peakTime}</span>
+        </div>
+      </div>
     </div>
   </div>
 </article>

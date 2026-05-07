@@ -19,7 +19,7 @@ import { carePackages, monthlyReportItems } from "../data/catalog";
           <p class="section-lead mt-6">기본 원격 관리는 지속되고, 현장 방문 주기에 따라 월간·분기·반기 케어로 나뉩니다. 매월 관리한 내용은 리포트로 남깁니다.</p>
         </div>
         <div class="flex flex-col gap-3 sm:flex-row lg:justify-end">
-          <a href="/care/" class="focus-ring inline-flex items-center justify-center rounded-md bg-slate-950 px-5 py-3 text-sm font-black text-white transition hover:bg-slate-800">
+          <a href="/care/" class="focus-ring inline-flex items-center justify-center rounded-md bg-teal-700 px-5 py-3 text-sm font-black text-white transition hover:bg-teal-800">
             IT 케어 자세히 보기
           </a>
           <a href="/report/" class="focus-ring inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-black text-slate-900 transition hover:border-teal-500 hover:text-teal-700">
@@ -29,13 +29,13 @@ import { carePackages, monthlyReportItems } from "../data/catalog";
       </div>
     </section>
 
-    <section class="bg-slate-950 py-20 text-white">
+    <section class="bg-teal-50 py-20">
       <div class="section-shell">
         <div class="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
           <div>
-            <h2 class="text-3xl font-black leading-tight md:text-4xl">방문 주기에 따라 선택합니다.</h2>
+            <h2 class="text-3xl font-black leading-tight text-slate-950 md:text-4xl">방문 주기에 따라 선택합니다.</h2>
           </div>
-          <p class="text-base font-semibold leading-8 text-slate-300">월 비용은 최저 금액 기준으로 안내하며, 실제 범위는 관리 항목 수와 방문 방식에 따라 상담 후 확정합니다.</p>
+          <p class="text-base font-semibold leading-8 text-slate-600">월 비용은 최저 금액 기준으로 안내하며, 실제 범위는 관리 항목 수와 방문 방식에 따라 상담 후 확정합니다.</p>
         </div>
 
         <div class="mt-10 grid gap-5 lg:grid-cols-3">
@@ -43,26 +43,26 @@ import { carePackages, monthlyReportItems } from "../data/catalog";
             carePackages.map((pkg, index) => (
               <article
                 class={`rounded-lg border p-6 ${
-                  index === 1 ? "border-teal-300 bg-teal-300 text-slate-950" : "border-white/12 bg-white/[0.06]"
+                  index === 1 ? "border-teal-300 bg-teal-100 text-slate-950 shadow-2xl shadow-slate-950/10" : "border-slate-200 bg-white text-slate-950"
                 }`}
               >
                 <h3 class="text-2xl font-black">{pkg.name}</h3>
                 <p class="mt-5 text-3xl font-black">{pkg.price}</p>
                 <dl class="mt-6 grid gap-3 text-sm font-semibold">
-                  <div class={`rounded-md p-3 ${index === 1 ? "bg-white/55" : "bg-white/[0.06]"}`}>
-                    <dt class={index === 1 ? "text-slate-600" : "text-slate-400"}>현장 방문 주기</dt>
+                  <div class={`rounded-md p-3 ${index === 1 ? "bg-white/70" : "bg-slate-50"}`}>
+                    <dt class="text-slate-600">현장 방문 주기</dt>
                     <dd class="mt-1 font-black">{pkg.visitCycle}</dd>
                   </div>
-                  <div class={`rounded-md p-3 ${index === 1 ? "bg-white/55" : "bg-white/[0.06]"}`}>
-                    <dt class={index === 1 ? "text-slate-600" : "text-slate-400"}>기본 구성</dt>
+                  <div class={`rounded-md p-3 ${index === 1 ? "bg-white/70" : "bg-slate-50"}`}>
+                    <dt class="text-slate-600">기본 구성</dt>
                     <dd class="mt-1 font-black">{pkg.summary}</dd>
                   </div>
-                  <div class={`rounded-md p-3 ${index === 1 ? "bg-white/55" : "bg-white/[0.06]"}`}>
-                    <dt class={index === 1 ? "text-slate-600" : "text-slate-400"}>추천 대상</dt>
+                  <div class={`rounded-md p-3 ${index === 1 ? "bg-white/70" : "bg-slate-50"}`}>
+                    <dt class="text-slate-600">추천 대상</dt>
                     <dd class="mt-1 font-black">{pkg.recommendedFor}</dd>
                   </div>
                 </dl>
-                <p class={`mt-6 text-sm font-bold leading-7 ${index === 1 ? "text-slate-700" : "text-slate-300"}`}>{pkg.message}</p>
+                <p class="mt-6 text-sm font-bold leading-7 text-slate-700">{pkg.message}</p>
               </article>
             ))
           }
