@@ -3,21 +3,32 @@ import { navItems } from "../data/catalog";
 ---
 
 <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/92 backdrop-blur">
-  <div class="section-shell flex items-center justify-between gap-2 py-4 sm:gap-4">
+  <div class="section-shell flex items-center justify-between gap-3 py-4 sm:gap-5">
     <a href="/" class="focus-ring flex shrink-0 items-center gap-3 rounded-sm" aria-label="whichIT 홈">
-      <img src="/logo-mark.svg" alt="" class="h-9 w-9 rounded-md sm:hidden" width="36" height="36" />
-      <img src="/logo.svg" alt="" class="hidden h-10 w-auto sm:block" width="142" height="40" />
+      <img src="/logo-mark.svg" alt="" class="h-11 w-11 rounded-md sm:h-12 sm:w-12" width="48" height="48" />
+      <span class="leading-none">
+        <span class="block text-xl font-black tracking-normal text-slate-950 sm:text-2xl">whichIT</span>
+        <span class="mt-1 hidden text-xs font-black text-slate-500 md:block">IT 자산 관리사</span>
+      </span>
     </a>
     <nav aria-label="주요 섹션" class="flex min-w-0 justify-end gap-0.5 overflow-x-auto sm:gap-1">
       {
-        navItems.map((item) => (
-          <a
-            href={item.href}
-            class="focus-ring whitespace-nowrap rounded-md px-2 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-100 hover:text-slate-950 sm:px-3 sm:text-sm"
-          >
-            {item.label}
-          </a>
-        ))
+        navItems.map((item) => {
+          const isContact = item.href === "/contact/";
+
+          return (
+            <a
+              href={item.href}
+              class={`focus-ring whitespace-nowrap rounded-md px-2.5 py-2 text-xs font-bold transition sm:px-3 sm:text-sm ${
+                isContact
+                  ? "bg-teal-700 text-white shadow-sm hover:bg-teal-800"
+                  : "text-slate-600 hover:text-slate-950"
+              }`}
+            >
+              {item.label}
+            </a>
+          );
+        })
       }
     </nav>
   </div>

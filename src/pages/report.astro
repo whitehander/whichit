@@ -109,27 +109,27 @@ const toneClass = (tone: string) => {
         </div>
 
         <article class="catalog-card p-6">
-          <div class="grid gap-3 sm:grid-cols-4">
-            <div class="rounded-md border border-teal-200 bg-teal-50 p-4">
+          <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <div class="min-w-0 rounded-md border border-teal-200 bg-teal-50 p-4">
               <p class="text-xs font-black text-slate-600">총 검색 유입</p>
               <p class="mt-1 text-2xl font-black text-slate-950">{careReport.searchTraffic.total}</p>
             </div>
-            <div class="rounded-md border border-slate-200 bg-slate-50 p-4">
+            <div class="min-w-0 rounded-md border border-slate-200 bg-slate-50 p-4">
               <p class="text-xs font-black text-slate-600">주요 포털</p>
               <p class="mt-1 text-2xl font-black text-slate-950">{careReport.searchTraffic.topPortal}</p>
             </div>
-            <div class="rounded-md border border-slate-200 bg-slate-50 p-4">
+            <div class="min-w-0 rounded-md border border-slate-200 bg-slate-50 p-4">
               <p class="text-xs font-black text-slate-600">주요 검색어</p>
               <p class="mt-1 text-xl font-black leading-tight text-slate-950">{careReport.searchTraffic.topKeyword}</p>
             </div>
-            <div class="rounded-md border border-slate-200 bg-slate-50 p-4 sm:min-w-0">
+            <div class="min-w-0 rounded-md border border-slate-200 bg-slate-50 p-4">
               <p class="text-xs font-black text-slate-600">많은 시간대</p>
-              <p class="mt-1 whitespace-nowrap text-xl font-black text-slate-950">{careReport.searchTraffic.peakTime}</p>
+              <p class="mt-1 text-lg font-black leading-tight text-slate-950 tabular-nums">{careReport.searchTraffic.peakTime}</p>
             </div>
           </div>
 
           <div class="mt-6 overflow-hidden rounded-lg border border-slate-200">
-            <div class="hidden grid-cols-[0.3fr_0.18fr_0.18fr_0.14fr_0.2fr] border-b border-slate-200 bg-teal-50 px-5 py-4 text-sm font-black text-slate-800 lg:grid">
+            <div class="hidden grid-cols-[minmax(0,1.5fr)_minmax(0,0.9fr)_minmax(0,0.9fr)_minmax(0,0.7fr)_minmax(0,1.1fr)] border-b border-slate-200 bg-teal-50 px-5 py-4 text-sm font-black text-slate-800 lg:grid">
               <p>검색어</p>
               <p>포털</p>
               <p>시간대</p>
@@ -139,12 +139,12 @@ const toneClass = (tone: string) => {
             <div class="divide-y divide-slate-200">
               {
                 careReport.searchTraffic.rows.map((row) => (
-                  <article class="grid gap-3 bg-white p-5 lg:grid-cols-[0.3fr_0.18fr_0.18fr_0.14fr_0.2fr] lg:items-start">
-                    <p class="text-sm font-black text-slate-950">{row.keyword}</p>
-                    <p class="text-sm font-semibold leading-6 text-slate-700">{row.portal}</p>
-                    <p class="text-sm font-semibold leading-6 text-slate-700">{row.time}</p>
-                    <p class="text-sm font-black leading-6 text-teal-700">{row.visits}</p>
-                    <p class="text-sm font-semibold leading-6 text-slate-600">{row.note}</p>
+                  <article class="grid min-w-0 gap-3 bg-white p-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,0.9fr)_minmax(0,0.9fr)_minmax(0,0.7fr)_minmax(0,1.1fr)] lg:items-start">
+                    <p class="min-w-0 text-sm font-black text-slate-950">{row.keyword}</p>
+                    <p class="min-w-0 text-sm font-semibold leading-6 text-slate-700">{row.portal}</p>
+                    <p class="min-w-0 text-sm font-semibold leading-6 text-slate-700 tabular-nums">{row.time}</p>
+                    <p class="min-w-0 text-sm font-black leading-6 text-teal-700">{row.visits}</p>
+                    <p class="min-w-0 text-sm font-semibold leading-6 text-slate-600">{row.note}</p>
                   </article>
                 ))
               }

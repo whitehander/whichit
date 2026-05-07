@@ -6,10 +6,13 @@ import ReportPreview from "./ReportPreview.astro";
 <section id="top" class="section-shell grid gap-10 pb-20 pt-16 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:pb-24 lg:pt-20">
   <div>
     <h1 class="section-title max-w-3xl">
-      홈페이지도 관리가 필요한
+      <span class="inline-flex min-w-[5.5em] items-baseline text-teal-700">
+        <span id="managed-asset-word" data-managed-words="홈페이지도,이메일도,도메인도,지도 등록도,계정 권한도,정기 결제도,유료 도구도">홈페이지도</span>
+        <span class="typing-cursor" aria-hidden="true"></span>
+      </span> 관리가 필요한
       <span class="block sm:inline">회사 자산입니다.</span>
     </h1>
-    <p class="section-lead mt-6 max-w-2xl">정수기 필터와 설비를 주기적으로 점검하듯, 홈페이지, 회사 이메일, 네이버/구글 지도 등록, 유료 도구, 로그인 계정, 정기 결제 내역도 주기적으로 확인하고 정리해야 합니다.</p>
+    <p class="section-lead mt-6 max-w-2xl">정수기 필터나 소방 설비를 주기적으로 점검하듯, 홈페이지, 회사 이메일, 네이버/구글 지도 등록, 유료 도구, 로그인 계정, 정기 결제 내역도 주기적으로 확인하고 정리해야 합니다.</p>
     <div class="mt-8 flex flex-col gap-3 sm:flex-row">
       <a href="/care/" class="focus-ring inline-flex items-center justify-center rounded-md bg-teal-700 px-5 py-3 text-sm font-black text-white transition hover:bg-teal-800">
         IT 케어 보기
@@ -25,3 +28,79 @@ import ReportPreview from "./ReportPreview.astro";
 
   <ReportPreview maxItems={3} />
 </section>
+
+<style>
+  .typing-cursor {
+    display: inline-block;
+    width: 0.08em;
+    height: 0.86em;
+    margin-left: 0.08em;
+    transform: translateY(0.08em);
+    border-radius: 999px;
+    background: currentColor;
+    animation: cursor-blink 0.9s steps(1) infinite;
+  }
+
+  @keyframes cursor-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const wordElement = document.getElementById("managed-asset-word");
+    if (!wordElement) return;
+
+    const words = (wordElement.dataset.managedWords || "홈페이지")
+      .split(",")
+      .map((word) => word.trim())
+      .filter(Boolean);
+
+    if (words.length < 2) return;
+
+    let wordIndex = 0;
+    let charIndex = words[0].length;
+    let deleting = true;
+
+    const typeSpeed = 95;
+    const deleteSpeed = 55;
+    const holdSpeed = 1350;
+
+    const tick = () => {
+      const currentWord = words[wordIndex];
+
+      if (deleting) {
+        charIndex -= 1;
+        wordElement.textContent = currentWord.slice(0, charIndex);
+
+        if (charIndex === 0) {
+          deleting = false;
+          wordIndex = (wordIndex + 1) % words.length;
+          charIndex = 1;
+          wordElement.textContent = words[wordIndex].slice(0, charIndex);
+          window.setTimeout(tick, typeSpeed);
+          return;
+        }
+
+        window.setTimeout(tick, deleteSpeed);
+        return;
+      }
+
+      const nextWord = words[wordIndex];
+      charIndex += 1;
+      wordElement.textContent = nextWord.slice(0, charIndex);
+
+      if (charIndex === nextWord.length) {
+        deleting = true;
+        window.setTimeout(tick, holdSpeed);
+        return;
+      }
+
+      window.setTimeout(tick, typeSpeed);
+    };
+
+    window.setTimeout(tick, holdSpeed);
+  })();
+</script>
