@@ -5,8 +5,8 @@ import {
   monthlyReportItems,
   onsiteCheckItems,
   remoteManagementItems,
-  sampleMonthlyReport,
 } from "../data/catalog";
+import ReportPreview from "./ReportPreview.astro";
 ---
 
 <section class="bg-slate-950 py-20 text-white" id="packages">
@@ -88,23 +88,12 @@ import {
         </dl>
       </article>
 
-      <article class="rounded-lg border border-teal-300/35 bg-white/[0.06] p-6">
-        <div class="border-b border-white/12 pb-5">
-          <h3 class="text-2xl font-black">월간 IT 관리 리포트 예시</h3>
-          <p class="mt-2 text-sm font-semibold text-slate-300">관리 항목별 상태와 다음 조치</p>
-        </div>
-        <div class="mt-5 grid gap-3">
-          {
-            sampleMonthlyReport.map((item) => (
-              <div class="grid gap-3 rounded-md border border-white/12 bg-white/[0.06] p-4 sm:grid-cols-[0.4fr_0.24fr_1fr] sm:items-start">
-                <p class="text-sm font-black text-white">{item.area}</p>
-                <p class="w-fit rounded-full bg-teal-300 px-2.5 py-1 text-xs font-black text-slate-950">{item.status}</p>
-                <p class="text-sm font-semibold leading-6 text-slate-300">{item.detail}</p>
-              </div>
-            ))
-          }
-        </div>
-      </article>
+      <ReportPreview
+        theme="dark"
+        heading="리포트 예시"
+        description="점검 결과, 조치 완료 항목, 다음 달 확인할 일을 실제 리포트 형태로 확인할 수 있습니다."
+        maxItems={4}
+      />
     </div>
 
     <div class="mt-12 grid gap-5 lg:grid-cols-2">
