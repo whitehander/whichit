@@ -1,5 +1,4 @@
 ---
-import IssueMock from "./IssueMock.astro";
 import { problemExamples } from "../data/catalog";
 
 interface Props {
@@ -27,7 +26,12 @@ const examples = typeof limit === "number" ? problemExamples.slice(0, limit) : p
       {
         examples.map((example) => (
           <article class="catalog-card overflow-hidden">
-            <IssueMock type={example.visual} />
+            <img
+              src={example.image}
+              alt={`${example.title} 재현 이미지`}
+              class="aspect-[16/10] w-full bg-slate-100 object-cover"
+              loading="eager"
+            />
             <div class="p-6">
               <p class="text-xs font-black text-teal-700">{example.category}</p>
               <h3 class="mt-2 text-xl font-black leading-7 text-slate-950">{example.title}</h3>

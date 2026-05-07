@@ -29,11 +29,8 @@ export const seo = {
 };
 
 export const navItems = [
-  { label: "서비스", href: "/#services" },
   { label: "문제 예시", href: "/problems/" },
   { label: "IT 케어", href: "/care/" },
-  { label: "진행", href: "/#process" },
-  { label: "FAQ", href: "/#faq" },
   { label: "문의", href: "/#contact" },
 ];
 
@@ -110,7 +107,7 @@ export const problemExamples = [
   {
     title: "보안 인증서가 만료된 홈페이지",
     category: "홈페이지 접속",
-    visual: "ssl",
+    image: "/problem-images/ssl-expired.jpg",
     symptom: "방문자가 접속할 때 보안 경고 화면을 먼저 봅니다.",
     customerImpact: "처음 방문한 고객에게 불안감을 주고, 문의 전에 이탈할 수 있습니다.",
     careAction: "보안 인증서 만료일을 리포트에 표시하고 갱신 일정을 미리 관리합니다.",
@@ -118,7 +115,7 @@ export const problemExamples = [
   {
     title: "지도 검색에서 회사가 보이지 않는 상태",
     category: "지도/검색 등록",
-    visual: "map",
+    image: "/problem-images/map-not-found.jpg",
     symptom: "회사명이나 업종으로 검색해도 지도 결과에 제대로 표시되지 않습니다.",
     customerImpact: "방문 고객이 주소와 전화번호를 찾지 못해 경쟁 업체로 이동할 수 있습니다.",
     careAction: "네이버/구글 지도 등록 상태와 회사명, 주소, 전화번호 노출 상태를 확인합니다.",
@@ -126,7 +123,7 @@ export const problemExamples = [
   {
     title: "검색 결과에 예전 주소와 전화번호가 노출",
     category: "회사 정보",
-    visual: "search",
+    image: "/problem-images/search-stale-info.jpg",
     symptom: "검색 결과에는 예전 공지, 이전 주소, 오래된 전화번호가 남아 있습니다.",
     customerImpact: "고객 문의가 끊기거나 잘못된 위치로 방문하는 일이 생길 수 있습니다.",
     careAction: "검색에 보이는 회사명, 설명, 주소, 연락처, 홈페이지 연결을 정기적으로 점검합니다.",
@@ -134,7 +131,7 @@ export const problemExamples = [
   {
     title: "홈페이지 주소 만료로 접속 불가",
     category: "홈페이지 주소",
-    visual: "domain",
+    image: "/problem-images/domain-offline.jpg",
     symptom: "주소 만료나 연결 문제로 홈페이지가 열리지 않습니다.",
     customerImpact: "제품을 확인하려던 고객과 거래처가 회사가 운영되지 않는다고 오해할 수 있습니다.",
     careAction: "홈페이지 주소 만료일과 연결 상태를 일정표로 관리하고 갱신 시점을 안내합니다.",
@@ -142,7 +139,7 @@ export const problemExamples = [
   {
     title: "문의폼 스팸과 오류가 쌓이는 상태",
     category: "문의 관리",
-    visual: "inbox",
+    image: "/problem-images/inquiry-spam.jpg",
     symptom: "문의 메일함에 스팸과 실제 문의가 섞이고, 일부 문의는 담당자에게 전달되지 않습니다.",
     customerImpact: "실제 구매 문의를 놓치거나 답변이 늦어질 수 있습니다.",
     careAction: "문의 연결 상태, 알림 수신자, 스팸 증가 여부를 월간 리포트에 남깁니다.",
@@ -150,7 +147,7 @@ export const problemExamples = [
   {
     title: "퇴사자 계정이 아직 남아 있는 상태",
     category: "로그인 계정",
-    visual: "accounts",
+    image: "/problem-images/accounts-risk.jpg",
     symptom: "퇴사자, 예전 외주 담당자, 개인 계정이 관리자 목록에 남아 있습니다.",
     customerImpact: "나중에 수정이 필요할 때 접근 권한을 찾기 어렵고 관리 책임도 불명확해집니다.",
     careAction: "입사/퇴사와 담당자 변경 때 계정 상태를 확인하고 회사 소유 구조로 정리합니다.",
@@ -158,7 +155,7 @@ export const problemExamples = [
   {
     title: "정기 결제 비용이 흩어진 상태",
     category: "비용/정기 결제",
-    visual: "billing",
+    image: "/problem-images/billing-leak.jpg",
     symptom: "도메인, 서버, 유료 도구, 업무 프로그램 비용이 여러 카드와 계정으로 빠져나갑니다.",
     customerImpact: "쓰지 않는 도구 비용을 계속 내거나 갱신일을 놓칠 수 있습니다.",
     careAction: "이번 달 비용 변동과 다음 달 갱신 예정 항목을 리포트로 공유합니다.",
@@ -166,7 +163,7 @@ export const problemExamples = [
   {
     title: "제품자료와 양식이 여러 PC에 흩어진 상태",
     category: "자료/문서",
-    visual: "files",
+    image: "/problem-images/files-scattered.jpg",
     symptom: "카탈로그, 인증서, 견적서 양식, 도면이 PC와 메신저에 흩어져 있습니다.",
     customerImpact: "고객에게 오래된 자료를 보내거나 담당자마다 다른 문서를 쓰게 됩니다.",
     careAction: "자료실 구조와 문서 버전을 점검하고 필요한 경우 다운로드 페이지를 제안합니다.",
@@ -174,7 +171,7 @@ export const problemExamples = [
   {
     title: "매월 반복되는 엑셀 정리 작업",
     category: "반복업무",
-    visual: "spreadsheet",
+    image: "/problem-images/spreadsheet-repeat.jpg",
     symptom: "매월 같은 파일을 열어 복사, 붙여넣기, 파일명 변경, 업로드용 변환을 반복합니다.",
     customerImpact: "담당자 시간이 계속 소모되고 작은 입력 실수가 누적됩니다.",
     careAction: "월간 리포트에 자동화 후보를 남기고 작은 도구로 줄일 수 있는 일을 제안합니다.",
@@ -209,6 +206,7 @@ export const serviceRoles = [
       "기본 보안 점검",
       "지도와 검색에 보이는 회사 정보",
       "홈페이지 작은 수정",
+      "주소/연락처 변경 범위 안내",
     ],
   },
   {
@@ -515,6 +513,18 @@ export const optionServices = [
     ],
   },
   {
+    name: "회사 정보 변경 일괄 반영",
+    items: [
+      "사옥 이전 주소 변경",
+      "대표 전화번호/이메일 변경",
+      "홈페이지 연락처와 오시는 길 수정",
+      "네이버 지도/플레이스 정보 변경",
+      "구글 지도 정보 변경",
+      "회사명 검색 결과 연결 상태 확인",
+      "변경 후 반영 상태 리포트",
+    ],
+  },
+  {
     name: "홈페이지 리뉴얼",
     items: [
       "모바일 대응 홈페이지 제작",
@@ -711,6 +721,11 @@ export const faqs = [
     question: "검색 등록이나 지도 정보 정리도 포함되나요?",
     answer:
       "포함될 수 있습니다. 네이버 지도/플레이스와 구글 지도에서 회사명, 주소, 연락처, 영업정보, 홈페이지 연결 상태를 확인하고 관리 가능한 구조로 정리합니다.",
+  },
+  {
+    question: "사옥 이전이나 연락처 변경도 맡길 수 있나요?",
+    answer:
+      "가능합니다. 주소, 대표 전화번호, 이메일처럼 회사 기본 정보가 바뀌면 홈페이지, 네이버 지도/플레이스, 구글 지도, 검색 결과 연결 상태를 함께 확인해야 합니다. 이런 일괄 변경 작업은 케어 서비스 중 추가 옵션으로 진행합니다.",
   },
   {
     question: "어떤 시스템까지 직접 만들 수 있나요?",
