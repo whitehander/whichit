@@ -35,6 +35,7 @@ export const seo = {
 export const navItems = [
   { label: "홈", href: "/" },
   { label: "IT 케어", href: "/care/" },
+  { label: "비용", href: "/care-pricing/" },
   { label: "부가서비스", href: "/options/" },
   { label: "AI활용", href: "/ai/" },
   { label: "문의", href: "/contact/" },

@@ -42,19 +42,6 @@ span {
   word-break: keep-all;
 }
 
-h1,
-h2,
-h3,
-h4 {
-  text-wrap: balance;
-}
-
-p,
-li,
-dd {
-  text-wrap: pretty;
-}
-
 ::selection {
   background: #bfeeea;
   color: #0f2937;
