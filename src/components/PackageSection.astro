@@ -4,8 +4,10 @@ import {
   carePackages,
   featuredPackage,
   mainPackages,
+  monthlyReportItems,
   onsiteCheckItems,
   remoteManagementItems,
+  sampleMonthlyReport,
 } from "../data/catalog";
 ---
 
@@ -66,6 +68,46 @@ import {
           </article>
         ))
       }
+    </div>
+
+    <div class="mt-12 grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
+      <article class="rounded-lg border border-white/12 bg-white p-6 text-slate-950">
+        <h3 class="text-2xl font-black">매월 관리 리포트를 제공합니다</h3>
+        <p class="mt-3 text-sm font-semibold leading-7 text-slate-600">
+          월 결제의 핵심은 원격으로 보는 것만이 아니라, 매월 무엇을 확인했고 무엇을 조치해야 하는지 회사가 문서로 확인하는 것입니다.
+        </p>
+        <dl class="mt-6 grid gap-4 sm:grid-cols-2">
+          {
+            monthlyReportItems.map((item) => (
+              <div class="border-t border-slate-200 pt-4">
+                <dt class="text-sm font-black text-slate-950">{item.name}</dt>
+                <dd class="mt-1 text-sm font-semibold leading-6 text-slate-600">{item.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </article>
+
+      <article class="rounded-lg border border-teal-300/35 bg-white/[0.06] p-6">
+        <div class="flex flex-col gap-2 border-b border-white/12 pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-xs font-black text-teal-200">예상 리포트 예시</p>
+            <h3 class="mt-2 text-2xl font-black">월간 IT 관리 리포트</h3>
+          </div>
+          <p class="text-sm font-semibold text-slate-300">관리 항목별 상태와 다음 조치</p>
+        </div>
+        <div class="mt-5 grid gap-3">
+          {
+            sampleMonthlyReport.map((item) => (
+              <div class="grid gap-3 rounded-md border border-white/12 bg-white/[0.06] p-4 sm:grid-cols-[0.42fr_0.28fr_1fr] sm:items-start">
+                <p class="text-sm font-black text-white">{item.area}</p>
+                <p class="w-fit rounded-full bg-teal-300 px-2.5 py-1 text-xs font-black text-slate-950">{item.status}</p>
+                <p class="text-sm font-semibold leading-6 text-slate-300">{item.detail}</p>
+              </div>
+            ))
+          }
+        </div>
+      </article>
     </div>
 
     <div class="mt-12 grid gap-5 lg:grid-cols-2">
