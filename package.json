@@ -1,0 +1,38 @@
+{
+  "name": "whichit",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name whichit --branch main"
+  },
+  "description": "30명 미만 소규모 사업체를 위한 비상주 IT 관리실 서비스 카탈로그",
+  "keywords": [
+    "비상주 IT 관리",
+    "소규모 사업체 IT 관리",
+    "IT 자산 진단",
+    "계정 권한 정리",
+    "도메인 관리"
+  ],
+  "author": "Whichit",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "astro": "^6.2.2",
+    "typescript": "^5.9.3"
+  },
+  "volta": {
+    "node": "22.12.0",
+    "npm": "10.9.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.5.0",
+    "postcss": "^8.5.14",
+    "tailwindcss": "^3.4.17"
+  }
+}

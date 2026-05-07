@@ -1,0 +1,37 @@
+---
+import { caseStudies } from "../data/catalog";
+---
+
+<section class="bg-slate-50 py-20" id="cases">
+  <div class="section-shell">
+    <div class="max-w-3xl">
+      <p class="section-kicker mb-3">적합한 회사</p>
+      <h2 class="text-3xl font-black leading-tight text-slate-950 md:text-4xl">이런 회사에 적합합니다.</h2>
+    </div>
+    <div class="mt-10 grid gap-5 lg:grid-cols-3">
+      {
+        caseStudies.map((study) => (
+          <article class="catalog-card p-6">
+            <h3 class="text-xl font-black leading-7 text-slate-950">{study.title}</h3>
+            <div class="mt-6">
+              <p class="text-sm font-black text-slate-950">상황</p>
+              <ul class="mt-3 grid gap-2">
+                {study.situation.map((item) => (
+                  <li class="text-sm font-semibold leading-6 text-slate-600">{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div class="mt-6 border-t border-slate-200 pt-5">
+              <p class="text-sm font-black text-teal-800">제공 가능 서비스</p>
+              <ul class="mt-3 grid gap-2">
+                {study.services.map((item) => (
+                  <li class="text-sm font-bold leading-6 text-slate-800">{item}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
